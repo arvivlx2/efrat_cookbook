@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>מחברת המתכונים של אפרת — המתכונים האהובים שכולם מכירים בפורמט חדש!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — Digital Heirloom Cookbook
+       ========================================================================== */
+    :root {
+      --bg-paper: #FAF6F0;
+      --bg-card: #FFFDF9;
+      --bg-warm: #F2EBE0;
+      --text-main: #2C221E;
+      --text-muted: #6A5A52;
+      --accent: #B85032;
+      --accent-hover: #994026;
+      --accent-soft: #F8E7E1;
+      --olive: #5A6B47;
+      --olive-hover: #485638;
+      --olive-soft: #EBF0E5;
+      --gold: #C69546;
+      --gold-soft: #FBF3E2;
+      --border: #E6DBCD;
+      --shadow-sm: 0 2px 10px rgba(44, 34, 30, 0.05);
+      --shadow-md: 0 10px 28px rgba(44, 34, 30, 0.09);
+      --shadow-lg: 0 22px 54px rgba(44, 34, 30, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-serif: 'Frank Ruhl Libre', Georgia, serif;
+      --font-sans: 'Heebo', system-ui, -apple-system, sans-serif;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(184, 80, 50, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(90, 107, 71, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 700; line-height: 1.22; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* ==========================================================================
+       BUTTONS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #FFFDF9; box-shadow: 0 4px 14px rgba(184, 80, 50, 0.26); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn-olive { background: var(--olive); color: #FFFDF9; }
+    .btn-olive:hover { background: var(--olive-hover); transform: translateY(-1px); }
+    .btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge-cat { background: var(--bg-warm); color: var(--text-muted); }
+    .badge-person { background: #F5ECE3; color: #5C463B; }
+    .badge-fav { background: #FCE8EC; color: #A6324B; }
+    .badge-add { background: var(--olive-soft); color: var(--olive); }
+    .badge-marg { background: var(--gold-soft); color: #8A5E1B; }
+
+    #localImageInput { display: none; }
+
+    /* ==========================================================================
+       STICKY HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.94rem; font-weight: 500; color: var(--text-muted); }
+    .nav-links a { padding: 6px 2px; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero { padding: 44px 0 40px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--olive);
+      background: var(--olive-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); font-weight: 900; margin-bottom: 10px; }
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+    .hero-desc { font-size: 1.02rem; color: var(--text-muted); max-width: 560px; margin-bottom: 22px; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-frame {
+      background: var(--bg-card);
+      padding: 14px 14px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      transform: rotate(-1deg);
+      transition: transform var(--transition);
+    }
+    .hero-frame:hover { transform: rotate(0deg); }
+    .hero-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-warm);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       KITCHEN HIGHLIGHT STRIP
+       ========================================================================== */
+    .kitchen-strip { padding: 12px 0 48px; }
+    .kitchen-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+    }
+    .kitchen-img-wrap {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      max-height: 380px;
+      background: var(--bg-warm);
+      overflow: hidden;
+    }
+    .kitchen-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kitchen-text { padding: 30px 34px; }
+    .kitchen-text h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 12px; }
+    .kitchen-text p { color: var(--text-muted); margin-bottom: 14px; font-size: 0.98rem; }
+    .kitchen-quote {
+      border-right: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       STORIES SECTION
+       ========================================================================== */
+    .stories-section {
+      padding: 56px 0;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-header h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-icon { font-size: 1.9rem; line-height: 1; }
+    .story-card h3 { font-size: 1.22rem; }
+    .story-card p { font-size: 0.93rem; color: var(--text-muted); }
+    .story-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ==========================================================================
+       RECIPE EXPLORER
+       ========================================================================== */
+    .recipes-section { padding: 56px 0; }
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .controls-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .search-box { position: relative; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-paper);
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+    .search-box input:focus { outline: none; border-color: var(--accent); background: #FFFDF9; }
+    .search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); opacity: 0.65; pointer-events: none; }
+
+    .select-box select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-paper);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .select-box select:focus { outline: none; border-color: var(--accent); }
+
+    .mode-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #E8D5B0;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--transition);
+    }
+    .mode-toggle-wrap.active { background: var(--olive-soft); border-color: #B8C9AC; }
+    .toggle-switch {
+      width: 42px; height: 24px;
+      background: #D4C5B4;
+      border-radius: 999px;
+      position: relative;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px; right: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #FFFDF9;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform var(--transition);
+    }
+    .mode-toggle-wrap.active .toggle-switch { background: var(--olive); }
+    .mode-toggle-wrap.active .toggle-switch::after { transform: translateX(-18px); }
+    .mode-toggle-text { font-size: 0.84rem; line-height: 1.25; }
+    .mode-toggle-text strong { display: block; }
+    .mode-toggle-text span { color: var(--text-muted); font-size: 0.76rem; }
+
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #FFFDF9; }
+    .chip.chip-fav.active { background: #A6324B; border-color: #A6324B; }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .reset-link { color: var(--accent); font-weight: 600; cursor: pointer; background: none; border: none; text-decoration: underline; }
+
+    /* RECIPE GRID */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
+    }
+    .recipe-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .recipe-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #D6C3AE; }
+
+    .card-thumb {
+      width: 100%;
+      height: 165px;
+      background: var(--bg-warm);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 350ms ease; }
+    .recipe-card:hover .card-thumb img { transform: scale(1.04); }
+    .card-thumb-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(44, 34, 30, 0.78);
+      color: #FFFDF9;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .recipe-num {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .recipe-title { font-size: 1.22rem; color: var(--text-main); }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .page-ref { font-family: monospace; font-size: 0.73rem; direction: ltr; opacity: 0.8; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ==========================================================================
+       FAMILY PHOTO ALBUM
+       ========================================================================== */
+    .album-section {
+      padding: 56px 0 64px;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+    }
+    .album-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .polaroid {
+      background: var(--bg-card);
+      padding: 12px 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .polaroid:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg-paper);
+    }
+    .polaroid-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .polaroid-caption {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      text-align: center;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .polaroid-link {
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       VINTAGE PLACEHOLDER FALLBACK
+       ========================================================================== */
+    .img-placeholder {
+      width: 100%; height: 100%; min-height: 160px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; gap: 6px;
+      background: repeating-linear-gradient(-45deg, #F5EFE6, #F5EFE6 12px, #EFE7DA 12px, #EFE7DA 24px);
+      border: 1.5px dashed #D3C3AE;
+      border-radius: inherit;
+      color: var(--text-muted);
+    }
+    .img-placeholder .ph-title { font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
+    .img-placeholder .ph-path {
+      font-family: monospace; font-size: 0.74rem;
+      background: rgba(255,253,249,0.85); padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border); direction: ltr; max-width: 100%; overflow-wrap: anywhere;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: var(--bg-card);
+    }
+
+    /* ==========================================================================
+       RECIPE MODAL (COOK MODE)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 34, 30, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 220ms ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .modal-header-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .person-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      background: var(--bg-warm);
+    }
+    .person-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-title-group h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); margin-top: 6px; }
+
+    .modal-close {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .modal-close:hover { background: var(--accent); color: #FFFDF9; border-color: var(--accent); }
+
+    .kitchen-toolbar {
+      padding: 12px 24px;
+      background: var(--bg-warm);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .multiplier-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .mult-btn {
+      border: none; background: transparent;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .mult-btn.active { background: var(--accent); color: #FFFDF9; }
+
+    .modal-body { padding: 22px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+
+    .modal-dish-banner {
+      width: 100%;
+      max-height: 280px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-warm);
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .modal-dish-banner img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+
+    .info-banner {
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .banner-story { background: var(--gold-soft); border-right: 4px solid var(--gold); }
+    .banner-modern { background: var(--olive-soft); border-right: 4px solid var(--olive); color: #2B3921; }
+
+    .recipe-columns { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; }
+    .col-heading {
+      font-size: 1.22rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-subheading {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 14px 0 8px;
+    }
+    .section-subheading:first-child { margin-top: 0; }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-paper);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 0.95rem;
+    }
+    .check-item:hover { border-color: var(--border); }
+    .check-item input[type="checkbox"] {
+      width: 19px; height: 19px;
+      margin-top: 3px;
+      accent-color: var(--olive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked { opacity: 0.56; text-decoration: line-through; background: #F4EFE8; }
+    .converted-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700;
+      background: var(--olive-soft); color: var(--olive);
+      padding: 1px 7px; border-radius: 6px; margin-right: 6px;
+      text-decoration: none !important;
+    }
+
+    /* Original Handwritten Page Overlay Modal */
+    .page-lightbox-dialog {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+    .page-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .page-img-stage {
+      flex: 1;
+      overflow: auto;
+      background: #231C18;
+      border-radius: 12px;
+      min-height: 360px;
+      max-height: 74vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px;
+    }
+    .page-img-stage img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      transform-origin: top center;
+      transition: transform 180ms ease;
+    }
+
+    /* Family Lightbox */
+    .album-lightbox-dialog {
+      position: relative;
+      max-width: 880px;
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .album-lightbox-stage {
+      position: relative;
+      background: #1E1815;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      max-height: 72vh;
+      overflow: hidden;
+    }
+    .album-lightbox-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; display: block; }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--text-main);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .lb-nav:hover { background: var(--accent); color: #FFFDF9; }
+    .lb-prev { right: 12px; }
+    .lb-next { left: 12px; }
+    .lb-caption { text-align: center; margin-top: 14px; font-family: var(--font-serif); font-size: 1.12rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--text-main);
+      color: #FFFDF9;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 900;
+      opacity: 0;
+      transition: all 260ms ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .hero-grid, .kitchen-card, .controls-top, .recipe-columns { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .kitchen-text { padding: 22px; }
+    }
+
+    /* ==========================================================================
+       PRINT STYLES
+       ========================================================================== */
+    @media print {
+      body * { visibility: hidden; }
+      #recipeModal.open, #recipeModal.open * { visibility: visible; }
+      #recipeModal.open { position: absolute; inset: 0; background: #fff; padding: 0; display: block; }
+      .modal-dialog { max-height: none; box-shadow: none; border: none; }
+      .kitchen-toolbar, .modal-close, .modal-dish-banner { display: none !important; }
+      .recipe-columns { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <input type="file" id="localImageInput" multiple accept="image/*" />
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">📖</span>
+        <span class="brand-title">מחברת המתכונים של אפרת</span>
+      </a>
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="#stories">סיפורי המחברת</a>
+        <a href="#recipes">ספר המתכונים</a>
+        <a href="#album">אלבום המשפחה</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" id="loadLocalBtn" type="button">📷 טען תמונות מהמחשב</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">✦ ספר מורשת משפחתי ממושב זרעית ✦</div>
+        <h1>מחברת המתכונים של אפרת</h1>
+        <p class="hero-subtitle">המתכונים האהובים שכולם מכירים בפורמט חדש!</p>
+        <p class="hero-desc">
+          לפני כ-50 שנה התחילה אמא לרשום במחברת אחת את כל הטעמים שעיצבו את הבית שלנו בזרעית —
+          עוגות הטורט הגבוהות מהביצים של הלול, עוגיות המוניאקה והקעק, המתכונים של סבתא דפנה וסבתא רוזה,
+          והאוצרות מהשכנות והחברות. פיענחנו את כל 46 הדפים המקוריים ושמרנו אותם כאן לדורות הבאים.
+        </p>
+        <div class="hero-stats">
+          <span class="stat-pill">🍽️ 59 מתכונים</span>
+          <span class="stat-pill">📄 46 דפים מקוריים</span>
+          <span class="stat-pill">⏳ 50 שנות מטבח</span>
+        </div>
+        <div class="hero-cta">
+          <a href="#recipes" class="btn btn-primary">לספר המתכונים ↓</a>
+          <a href="#album" class="btn btn-secondary">לאלבום המשפחתי 📷</a>
+        </div>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-img-wrap" id="heroImgWrap"></div>
+        <p class="hero-caption">אמא מרימה כוס יין בשולחן החג — לחיים ולעוד שנים של טעמים טובים</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KITCHEN HIGHLIGHT STRIP -->
+  <section class="kitchen-strip">
+    <div class="container">
+      <div class="kitchen-card">
+        <div class="kitchen-img-wrap" id="kitchenStripImgWrap"></div>
+        <div class="kitchen-text">
+          <h2>הממלכה של אפרת ועמרם</h2>
+          <p>
+            בין אם זה במטבח הביתי עם הסינרים האייקוניים, סביב הטאבון והבצק בחצר בזרעית, או בסדנת עוגיות מלוחות עם הדור הבא —
+            המטבח אצלנו הוא תמיד המקום שבו כולם נפגשים.
+          </p>
+          <div class="kitchen-quote">
+            "צאוווווווו לי מהמטבח!!!!" — ולידה תמיד MacGyver שמוכן לעזור (וללמד את האחייניות לגלגל קעק).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSTALGIA & FAMILY STORIES -->
+  <section id="stories" class="stories-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>סיפורים מהמחברת ומזרעית</h2>
+          <p>מאחורי כל שורה בכתב יד מסתתר זיכרון קטן מהמשפחה, מהמושב ומהתקופה.</p>
+        </div>
+      </div>
+
+      <div class="stories-grid">
+        <article class="story-card">
+          <div class="story-icon">🥚</div>
+          <h3>8–10 ביצים בעוגה? תודה ללול בזרעית!</h3>
+          <p>
+            להורים היה לול מטילות במושב זרעית, אז ביצים טריות אף פעם לא היו חסרות בבית —
+            ורואים את זה מיד בעוגות הטורט והתפוזים שבמחברת, שמתחילות בשמחה ב-6, 8 ואפילו 10 ביצים!
+          </p>
+        </article>
+
+        <article class="story-card">
+          <div class="story-icon">🧈</div>
+          <h3>עידן המרגרינה ואבקות המרק</h3>
+          <p>
+            הצצה אמיתית לשנות ה-70 וה-80: חבילה או שתיים של מרגרינה בכל בצק, ואבקת מרק עוף ובצל ברוטב של הלשון.
+            בכל מתכון תמצאו טוגל <strong>"גרסה מודרנית"</strong> שממיר אוטומטית את המרגרינה לחמאה או שמן.
+          </p>
+        </article>
+
+        <article class="story-card">
+          <div class="story-icon">🍓</div>
+          <h3>ריבת תות סמיכה של פעם</h3>
+          <p>
+            בעוגיות הריבה כתוב בסוגריים: <em>"ריבה עם מיץ לימון (הרבה עד שרך)"</em>.
+            ריבת התות של פעם הייתה גוש סמיך ונוקשה הרבה יותר מהריבות של היום, והיה צריך לפתוח אותה עם הרבה מיץ לימון.
+          </p>
+        </article>
+
+        <article class="story-card">
+          <div class="story-icon">🥥</div>
+          <h3>האהבה של אמא: ריבה וקוקוס</h3>
+          <p>
+            עוגת הריבה והקוקוס האהובה על אפרת מופיעה במחברת בכמה וכמה גרסאות שונות —
+            כולל שתי גרסאות באותו דף והגרסה העשירה של דינה ברנס עם 7 ביצים.
+          </p>
+          <div class="story-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="storyJamCoconutBtn">הצג את כל הגרסאות ⭐</button>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="story-icon">👨‍👩‍👧‍👦</div>
+          <h3>המטבח עובר מדור לדור</h3>
+          <p>
+            מסבתא דפנה וסבתא רוזה, דרך אפרת ועמרם שמלמדים את האחייניות לגלגל עוגיות מלוחות,
+            ועד האחים שמכינים אוזני המן עם סיר פרג — הכישרון במטבח עובר אצל כולם במשפחה.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN RECIPE EXPLORER -->
+  <main id="recipes" class="recipes-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>ספר המתכונים</h2>
+          <p>חפשו לפי שם, מצרך או מי שהביא את המתכון — ולחצו על כל כרטיסייה למצב בישול מלא.</p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="controls-top">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" placeholder="חפשו מתכון, מצרך (מוניאקה, קוקוס, פרג, תמרים...) או שם..." aria-label="חיפוש מתכונים" />
+          </div>
+
+          <div class="select-box">
+            <select id="sourceSelect" aria-label="סינון לפי ממי המתכון">
+              <option value="ALL">ממי המתכון? (הכול)</option>
+            </select>
+          </div>
+
+          <div class="mode-toggle-wrap" id="globalModeToggle" role="switch" aria-checked="false" tabindex="0">
+            <div class="toggle-switch"></div>
+            <div class="mode-toggle-text">
+              <strong id="globalModeLabel">נוסח מקורי במחברת</strong>
+              <span>החלף לגרסה מודרנית</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-bar" id="categoryChips" role="tablist" aria-label="קטגוריות"></div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCount">מציג 59 מתוך 59 מתכונים</span>
+        <button type="button" class="reset-link" id="resetFiltersBtn" style="display:none;">נקה סינון</button>
+      </div>
+
+      <div class="recipes-grid" id="recipesGrid"></div>
+    </div>
+  </main>
+
+  <!-- FAMILY PHOTO ALBUM -->
+  <section id="album" class="album-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>אלבום המשפחה והמטבח מזרעית</h2>
+          <p>19 רגעים אהובים מהמטבח, מהחצר, מהדורות הקודמים ומליידי וקלייד. לחצו על כל תמונה להגדלה.</p>
+        </div>
+      </div>
+
+      <div class="album-tabs" id="albumTabs"></div>
+      <div class="album-grid" id="albumGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>מחברת המתכונים של אפרת</strong> · 59 מתכונים משפחתיים · 46 דפים מקוריים · נשמר באהבה לדורות הבאים</p>
+    </div>
+  </footer>
+
+  <!-- RECIPE MODAL (COOK MODE) -->
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div class="person-avatar" id="modalPersonAvatar" style="display:none;"></div>
+          <div class="modal-title-group">
+            <div class="card-badges" id="modalBadges"></div>
+            <h2 id="modalTitle">שם המתכון</h2>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="סגור חלון">✕</button>
+      </div>
+
+      <div class="kitchen-toolbar">
+        <div class="multiplier-group" aria-label="מכפיל כמויות">
+          <button type="button" class="mult-btn" data-mult="0.5">×0.5</button>
+          <button type="button" class="mult-btn active" data-mult="1">×1</button>
+          <button type="button" class="mult-btn" data-mult="2">×2</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="modalModeBtn">🧈 גרסה מודרנית: כבוי</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="wakeLockBtn">☀️ שמור מסך דלוק</button>
+        <button type="button" class="btn btn-olive btn-sm" id="openOriginalPageBtn">📖 צפה בדף המקורי בכתב יד</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ הדפס</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="modal-dish-banner" id="modalDishBanner" style="display:none;"></div>
+        <div class="info-banner banner-modern" id="modalModernBanner" style="display:none;">
+          🌿 <strong>גרסה מודרנית פעילה:</strong> חבילת מרגרינה (200 גרם) הומרה ל-200 גרם חמאה רכה או 160 מ"ל שמן (מותאם למכפיל), ו"חום בינוני" תורגם ל-175°–180°.
+        </div>
+
+        <div class="recipe-columns">
+          <div>
+            <h3 class="col-heading">
+              <span>מצרכים</span>
+              <span style="font-size:0.8rem; font-weight:500; color:var(--text-muted);" id="ingProgress"></span>
+            </h3>
+            <div id="modalIngredientsWrap"></div>
+          </div>
+
+          <div>
+            <h3 class="col-heading">
+              <span>אופן ההכנה</span>
+              <span class="badge badge-cat" id="modalStepsSource"></span>
+            </h3>
+            <ul class="checklist" id="modalStepsList"></ul>
+          </div>
+        </div>
+
+        <div class="info-banner banner-story" id="modalNoteBox" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGINAL NOTEBOOK PAGE LIGHTBOX -->
+  <div class="modal-backdrop" id="pageLightbox" role="dialog" aria-modal="true" style="z-index: 650;">
+    <div class="page-lightbox-dialog">
+      <div class="page-lightbox-bar">
+        <strong id="pageLightboxTitle">דף מקורי מהמחברת</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div id="pageSwitcher" style="display:flex; gap:6px;"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="zoomOutBtn">➖</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="zoomResetBtn">100%</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="zoomInBtn">➕</button>
+          <button type="button" class="modal-close" id="closePageLightboxBtn" aria-label="סגור">✕</button>
+        </div>
+      </div>
+      <div class="page-img-stage" id="pageImgStage"></div>
+    </div>
+  </div>
+
+  <!-- FAMILY ALBUM FULLSCREEN LIGHTBOX -->
+  <div class="modal-backdrop" id="albumLightbox" role="dialog" aria-modal="true" style="z-index: 650;">
+    <div class="album-lightbox-dialog">
+      <button type="button" class="modal-close" id="closeAlbumLightboxBtn" style="position:absolute; top:12px; left:12px; z-index:4;" aria-label="סגור">✕</button>
+      <div class="album-lightbox-stage">
+        <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="הקודם">❯</button>
+        <div id="albumLightboxImgWrap" style="width:100%; display:flex; justify-content:center;"></div>
+        <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="הבא">❮</button>
+      </div>
+      <p class="lb-caption" id="albumLightboxCaption"></p>
+      <div id="albumLightboxAction" style="text-align:center; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       FAMILY PHOTO ALBUM DATA (ALL 19 PHOTOS)
+       ========================================================================== */
+    const FAMILY_PHOTOS = [
+      { file: "hero.jpg", cat: "במטבח ובחצר", caption: "אמא מרימה כוס יין בשולחן החג — לחיים ולעוד שנים של טעמים טובים" },
+      { file: "kitchen-aprons.jpg", cat: "במטבח ובחצר", caption: "אפרת ועמרם בממלכה שלהם — 'צאוווווווו לי מהמטבח!!!!' ו-'MacGyver'" },
+      { file: "food-bagels.jpg", cat: "אוכל ומאפים", caption: "בייגלה שומשום זהוב וריחני ישר מהתנור", recipeId: 57 },
+      { file: "food-cheesecake.jpg", cat: "אוכל ומאפים", caption: "עוגת גבינה חגיגית עם ציפוי אוכמניות עשיר", recipeId: 9 },
+      { file: "food-mafrum.jpg", cat: "אוכל ומאפים", caption: "יום שישי על הגז: סיר מפרום מבעבע ומחבת עיז'ה משאריות הבשר", recipeId: 58 },
+      { file: "food-salty-cookies.jpg", cat: "אוכל ומאפים", caption: "מגש עמוס בעוגיות מלוחות (קעק) עם שומשום — אי אפשר להפסיק לנשנש", recipeId: 4 },
+      { file: "food-hamantaschen.jpg", cat: "אוכל ומאפים", caption: "הכישרון במטבח עובר אצל כולם במשפחה — מכינים אוזני המן עם סיר פרג", recipeId: 17 },
+      { file: "grandparents-wedding.jpg", cat: "דורות וזיכרונות", caption: "סבתא רוזה וסבא עמוס ביום חתונתם — תמונת זיכרון יקרה" },
+      { file: "grandparents-closeup.jpg", cat: "דורות וזיכרונות", caption: "סבתא רוזה וסבא עמוס — מאחורי עוגת התפוזים המיוחדת שבמחברת", recipeId: 45 },
+      { file: "mom-grandma-dafna.jpg", cat: "דורות וזיכרונות", caption: "אמא וסבתא דפנה — המקור לעוגת הגבינה והקרפלאך של 'אמא'", recipeId: 9 },
+      { file: "dad-nieces-1.jpg", cat: "במטבח ובחצר", caption: "אבא מעביר את המסורת הלאה ומלמד את האחייניות להכין עוגיות מלוחות" },
+      { file: "dad-nieces-2.jpg", cat: "במטבח ובחצר", caption: "סדנת גלגול טבעות קעק על השיש עם אבא והאחייניות" },
+      { file: "grandparents-babies.jpg", cat: "דורות וזיכרונות", caption: "סבתא אפרת וסבא עמרם קורנים מאושר עם הנכדים" },
+      { file: "yard-taboon.jpg", cat: "במטבח ובחצר", caption: "אחר צהריים בחצר בזרעית: בצק תחת השמשייה, טאבון והכלבים משגיחים" },
+      { file: "mom-dough-yard.jpg", cat: "במטבח ובחצר", caption: "אמא לשה בצק על הדשא בזרעית מוקפת במשפחה" },
+      { file: "parents-party.jpg", cat: "דורות וזיכרונות", caption: "אמא ואבא יודעים גם לחגוג — כובעים, סטיקלייטים וחיוך ענק" },
+      { file: "dogs-stairs.jpg", cat: "ליידי וקלייד", caption: "ליידי וקלייד על מדרגות הבית בזרעית — היו כלבים טובים ואהובים" },
+      { file: "dad-dogs-yard.jpg", cat: "ליידי וקלייד", caption: "אבא עם הכלבים על הדשא הירוק במושב זרעית" },
+      { file: "dad-dog-sofa.jpg", cat: "ליידי וקלייד", caption: "רגע של נחת על הספה בבית בזרעית" }
+    ];
+
+    /* ==========================================================================
+       COMPLETE RECIPES DATABASE (ALL 59 RECIPES)
+       ========================================================================== */
+    const RECIPES = [
+      {
+        id: 1,
+        title: "תבשיל פירות יבשים (שזיפים, משמש, צימוקים ואגוזים)",
+        category: "עיקריות ומרקים",
+        pages: ["IMG_20180929_160901.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["שזיפים מיובשים", "משמשים מיובשים", "צימוקים", "אגוזים", "0.5 כוס סוכר", "קצת מים", "קינמון", "פלפל לבן", "קצת כורכום"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: ["שוטפים היטב את הפירות היבשים, מכניסים לסיר עם קצת מים, 0.5 כוס סוכר, קינמון, פלפל לבן וקצת כורכום, ומבשלים על אש קטנה עד שהפירות רכים והרוטב מסמיך ומתקרמל."]
+      },
+      {
+        id: 2,
+        title: "עוגיות קורנפלור (טעים מאוד)",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160901.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["2 כוסות קורנפלור", "2 חבילות מרגרינה", "0.5 כוס שמן", "1.5 כוסות סוכר", "2 שקיות אבקת אפייה", "2 שקיות סוכר וניל", "4 ביצים", "קמח (כמה שנכנס לבצק רך ונוח)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים מרגרינה רכה, שמן, סוכר, וניל וביצים.",
+          "מוסיפים קורנפלור ואבקת אפייה, ולשים עם קמח בהדרגה עד לבצק רך ולא דביק.",
+          "יוצרים עוגיות ואופים ב-175° כ-12–15 דקות עד להזהבה קלה בתחתית (נשארות בהירות ונמסות בפה)."
+        ]
+      },
+      {
+        id: 3,
+        title: "סמבוסק חומוס",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160618.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "לבצק", items: ["קמח (כ-1 ק\"ג)", "שמרים (50 גרם טריים או 2 כפות יבשים)", "מים פושרים (ללישה)", "מלח", "0.5 חבילת מרגרינה"] },
+          { heading: "למילוי", items: ["גרגרי חומוס מבושלים ומעוכים", "בצל קצוץ", "תבלינים (כמון, מלח, פלפל שחור)"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מטגנים את הבצל עם החומוס והתבלינים למילוי עשיר ומצננים.",
+          "לשים את כל מצרכי הבצק לבצק רך ומתפיחים כשעה.",
+          "מרדדים, קורצים עיגולים, ממלאים בכף מהמילוי, סוגרים לחצי סהר ומהדקים היטב.",
+          "מטגנים בשמן עמוק (או אופים עם ביצה ושומשום)."
+        ]
+      },
+      {
+        id: 4,
+        title: "עוגיות מלוחות - יוסף גנח",
+        category: "עוגיות",
+        sourcePerson: "יוסף גנח",
+        pages: ["IMG_20180929_160618.jpg", "IMG_20180929_160742.jpg"],
+        dishImage: "food-salty-cookies.jpg",
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "2 ביצים", "0.5 כוס שמן (בגרסת דף 160742: 0.75 כוס שמן)", "1 חבילת מרגרינה", "1 שקית אבקת אפייה", "שמרים", "1 כוס מים פושרים", "מלח", "מעט סוכר", "כוסברה טחונה (תבלין)", "שומשום"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים יחד לבצק גמיש ואחיד ונותנים לו מנוחה של כ-20 דקות.",
+          "מגלגלים נחשים דקים ויוצרים טבעות (קעק).",
+          "מורחים ביצה או טובלים בשומשום ואופים ב-180° כ-20–25 דקות עד להזהבה פריכה."
+        ],
+        note: "יוסף גנח — קרוב משפחה רחוק. המתכון הופיע פעמיים במחברת, עם הבדל קטן בכמות השמן (חצי כוס מול 3/4 כוס)."
+      },
+      {
+        id: 5,
+        title: "בצק לעוגיות תמרים",
+        category: "עוגיות",
+        sourcePerson: "ריימונד",
+        pages: ["IMG_20180929_160555.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["2 חבילות מרגרינה", "1 כוס שמן", "0.5 כוס סוכר", "1 כוס מים", "1 שקית אבקת אפייה", "1 שקית סוכר וניל", "קמח (כמה שנכנס)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל המרכיבים עם קמח בהדרגה עד לקבלת בצק פריך ורך לעבודה.",
+          "מחלקים לחלקים, מרדדים למלבן דק, מורחים ממרח תמרים וקינמון (ואגוזים אם אוהבים) ומגלגלים לרולדה.",
+          "מסמנים חריצים ואופים ב-180° כ-25 דקות. פורסים ומאבקים באבקת סוכר."
+        ]
+      },
+      {
+        id: 6,
+        title: "קעק מתוק (עם מוניאקה)",
+        category: "עוגיות",
+        sourcePerson: "גיטה",
+        pages: ["IMG_20180929_160555.jpg", "IMG_20180929_155803.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["2 ביצים", "1 כוס שמן", "1 כוס סוכר", "גרידת תפוז או לימון", "1 כוס מיץ תפוזים", "1 שקית אבקת אפייה", "1 שקית סוכר וניל", "1 כפית מוניאקה (אמוניה לאפייה)", "קמח (כמה שנכנס)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "ממיסים את כפית המוניאקה בתוך כוס מיץ התפוזים.",
+          "מערבבים ביצים, שמן, סוכר, וניל וגרידת הדרים, מוסיפים את מיץ התפוזים, אבקת האפייה וקמח בהדרגה עד לקבלת בצק נוח.",
+          "מגלגלים לעוגיות קעק (טבעות או מקלות) ואופים ב-180° כ-20 דקות עד להזהבה יפה."
+        ],
+        note: "מוניאקה היא חומר התפחה מסורתי במטבח הטריפוליטאי שנותן לעוגיות פריכות ייחודית. בדף השני במחברת נוסף הטיפ החשוב: להמיס את המוניאקה בתוך מיץ התפוזים!"
+      },
+      {
+        id: 7,
+        title: "עוגת גבינה - רינה גור לביא",
+        category: "עוגות",
+        sourcePerson: "רינה גור לביא",
+        pages: ["IMG_20180929_160146.jpg"],
+        dishImage: "food-cheesecake.jpg",
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["6 ביצים (מופרדות)", "1 שקית סוכר וניל", "1 כוס סוכר", "3 כפות קורנפלור", "1 שקית אינסטנט פודינג וניל", "3 גביעי גבינה לבנה 9% (750 גרם)"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מקציפים את החלבונים עם הסוכר וסוכר הווניל לקצף יציב.",
+          "מוסיפים לאט את הקורנפלור, הפודינג, החלמונים ובסוף את הגבינה בקיפול עדין.",
+          "משמנים תבנית ושופכים את הבלילה. אופים בתוך תבנית עם מים (בן מארי) ב-180° למשך 45 דקות.",
+          "מכבים את התנור ומשאירים את העוגה בפנים לעוד שעה."
+        ]
+      },
+      {
+        id: 8,
+        title: "קובה נאבלוסיה (מטוגנת)",
+        category: "עיקריות ומרקים",
+        pages: ["IMG_20180929_160649.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "לבצק", items: ["3 כוסות בורגול", "0.5 כוס סולת", "0.5 כוס קמח", "4 כפות רסק עגבניות", "0.25 כוס שמן", "0.5 כפית מלח", "מעט מים לפי הצורך"] },
+          { heading: "למילוי בשר", items: ["2 בצלים קצוצים", "בשר טחון (כ-500 גרם)", "פלפל שחור", "מלח"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מטגנים את הבצלים, מוסיפים את הבשר הטחון ומתבלים בפלפל שחור ומלח עד שהבשר מוכן.",
+          "שוטפים היטב את הבורגול (ומשרים/סוחטים) ומוסיפים את שאר מרכיבי הבצק. אם העיסה קשה מוסיפים מעט מים עד לקבלת בצק גמיש.",
+          "יוצרים קובות מאורכות ממולאות בבשר ומטגנים בשמן עמוק עד להשחמה פריכה."
+        ]
+      },
+      {
+        id: 9,
+        title: "עוגת גבינה - אמא (סבתא דפנה)",
+        category: "עוגות",
+        sourcePerson: "סבתא דפנה",
+        pages: ["IMG_20180929_160543.jpg"],
+        dishImage: "food-cheesecake.jpg",
+        personImage: "mom-grandma-dafna.jpg",
+        hasMargarine: true,
+        sections: [
+          { heading: "לבצק תחתית", items: ["0.5 חבילת מרגרינה", "3 כפות סוכר", "1 חלמון", "קמח כמה שנכנס"] },
+          { heading: "למילוי", items: ["6 חלבונים", "1 כוס סוכר (להקצפה)", "6 חלמונים", "0.5 כוס סוכר (לחלמונים)", "3 גביעי גבינה 9%", "1 גביע שמנת חמוצה רגילה", "4 כפות קמח רגיל"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לשים את מצרכי הבצק ומהדקים לתחתית תבנית משומנת.",
+          "מקציפים חזק 6 חלבונים ומוסיפים בהדרגה 1 כוס סוכר.",
+          "בקערה נפרדת מערבבים 6 חלמונים, 0.5 כוס סוכר, 3 גבינה 9%, 1 שמנת ו-4 כפות קמח, ומקפלים בעדינות לתוך קצף החלבונים.",
+          "מחממים תנור ל-200° ואופים כ-10 דקות, לאחר מכן מורידים ל-100° ואופים עד שהעוגה יציבה (כשעה)."
+        ],
+        note: "מתכון מקורי של סבתא דפנה (אמא של אפרת)."
+      },
+      {
+        id: 10,
+        title: "עוגת קוקוס שוקולד",
+        category: "עוגות",
+        pages: ["IMG_20180929_160826.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "לבסיס שוקולד", items: ["1.25 כוסות קמח", "1 כפית אבקת אפייה", "2 כפות קקאו", "0.75 כוס סוכר", "4 כפות שמן", "4 חלמונים", "0.5 כוס חלב", "קורט מלח"] },
+          { heading: "לשכבת קצף קוקוס", items: ["4 חלבונים", "0.75 כוס סוכר", "1.5 כוסות קוקוס"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מערבבים את כל מרכיבי בסיס השוקולד ומשטחים בתבנית משומנת.",
+          "מקציפים 4 חלבונים עם 0.75 כוס סוכר לקצף יציב, ומוסיפים לאט את הקוקוס לקצף.",
+          "משטחים את קצף הקוקוס מעל הבצק ואופים ב-175° כ-30–35 דקות עד שהקצף מזהיב."
+        ]
+      },
+      {
+        id: 11,
+        title: "סופגניות - עופר",
+        category: "בצקים ומאפים",
+        sourcePerson: "עופר",
+        pages: ["IMG_20180929_160209.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "50 גרם שמרים", "2 כפות שמן", "2 ביצים שלמות", "4 חלמונים", "גרידת לימון", "תמצית וניל", "1 שקית סוכר וניל", "0.5 כוס סוכר", "2 כוסות מים פושרים"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לשים היטב את כל המרכיבים ומתפיחים את הבצק.",
+          "פותחים את הבצק עם מערוך לעלה עבה, קורצים עיגולים עם כוס ומניחים על מגשים משומנים בשמן.",
+          "מכסים במגבת ומחכים לתפיחה שנייה. מטגנים בשמן עמוק וחם (לא רותח מדי כדי שייאפו בפנים), ממלאים בריבה ומאבקים באבקת סוכר."
+        ]
+      },
+      {
+        id: 12,
+        title: "סופגניות - נורית (טוב מאוד)",
+        category: "בצקים ומאפים",
+        sourcePerson: "נורית",
+        pages: ["IMG_20180929_160725.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "3 ביצים שלמות", "2 חלמונים", "100 גרם מרגרינה", "50 גרם שמרים", "3 כוסות מים פושרים", "4 כפות סוכר", "קליפת לימון מגורדת", "2 כפות ליקר (או קוניאק)", "1 שקית סוכר וניל", "קורט מלח"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק רך וגמיש (הליקר מונע ספיגת שמן בטיגון).",
+          "מתפיחים כשעה עד להכפלת הנפח, קורצים כדורים או עיגולים ומתפיחים שוב כ-30 דקות.",
+          "מטגנים בשמן עמוק בחום בינוני כ-2–3 דקות מכל צד."
+        ]
+      },
+      {
+        id: 13,
+        title: "עוגיות מוניאקה - דינה ברנס (טוב מאוד)",
+        category: "עוגיות",
+        sourcePerson: "דינה ברנס",
+        pages: ["IMG_20180929_160725.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["5 ביצים", "2 כוסות סוכר", "1 כוס שמן", "1 חבילת מרגרינה", "1 כפית מוניאקה", "1 שקית אבקת אפייה", "קמח (כמה שנכנס)", "גרידת לימון"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים היטב ביצים, סוכר, שמן, מרגרינה רכה וגרידת לימון.",
+          "מוסיפים את המוניאקה, אבקת האפייה וקמח בהדרגה עד לקבלת בצק אחיד ונוח לרידוד או למכונת עוגיות.",
+          "מעצבים עוגיות ואופים ב-180° כ-15–20 דקות להזהבה יפה."
+        ]
+      },
+      {
+        id: 14,
+        title: "בצק לקרפלאך",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160737.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["2 כוסות קמח", "0.25–0.5 כוס מים", "2 ביצים", "טיפת מלח (למי הבישול)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "לשים קמח, ביצים ומים (מתחילים מרבע כוס ומוסיפים לפי הצורך) לבצק חלק וגמיש.",
+          "מרדדים דק, חותכים לריבועים, ממלאים (בבשר, בצל מטוגן או תפוחי אדמה) וסוגרים למשולשים.",
+          "מרתיחים סיר מים על אש גבוהה עם טיפת מלח ומבשלים עד שהקרפלאך צפים ומוכנים."
+        ]
+      },
+      {
+        id: 15,
+        title: "קרפלאך - אמא (סבתא דפנה)",
+        category: "בצקים ומאפים",
+        sourcePerson: "סבתא דפנה",
+        pages: ["IMG_20180929_160737.jpg"],
+        personImage: "mom-grandma-dafna.jpg",
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["קמח (כ-2 כוסות)", "מים (כ-0.75 כוס)", "שמן (כ-2 כפות)", "מלח (0.5 כפית)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את הקמח, המים, השמן והמלח לבצק חלק וגמיש שמתאים לרידוד דק.",
+          "נותנים לו לנוח 20 דקות, מרדדים, ממלאים ומבשלים במים רותחים ומומלחים או במרק."
+        ],
+        note: "בצק הקרפלאך הבסיסי והמסורתי של סבתא דפנה, ללא ביצים."
+      },
+      {
+        id: 16,
+        title: "עוגיות ריבה",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160449.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["3.5 כוסות קמח", "1 חבילת מרגרינה", "3 חלמונים", "0.5 כוס סוכר", "2 שקיות סוכר וניל", "קליפת לימון מגורדת", "1 שקית אבקת אפייה", "ריבה (למילוי)", "מיץ לימון (הרבה, עד שהריבה רכה)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים קמח, מרגרינה, חלמונים, סוכר, וניל, קליפת לימון ואבקת אפייה לבצק פריך.",
+          "קורצים זוגות עוגיות (אחת שלמה ואחת עם חור באמצע) ואופים ב-175° כ-12–15 דקות להזהבה בהירה.",
+          "מערבבים ריבה עם מיץ לימון למרקם נוח, מדביקים זוגות ומפזרים אבקת סוכר."
+        ],
+        note: "במחברת כתוב \"ריבה עם מיץ לימון (הרבה עד שרך)\" — זיכרון מריבת התות של פעם שהייתה קשה וסמיכה והצריכה ריכוך במיץ לימון."
+      },
+      {
+        id: 17,
+        title: "אוזני המן - חנה",
+        category: "עוגיות",
+        sourcePerson: "חנה",
+        pages: ["IMG_20180929_160856.jpg"],
+        dishImage: "food-hamantaschen.jpg",
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "2 חבילות מרגרינה", "3 ביצים", "2 שקיות אבקת אפייה", "2 כוסות סוכר", "0.5 כוס מיץ תפוזים (או מים)", "2 שקיות סוכר וניל", "קליפת לימון מגורדת"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק פריך ונוח לעבודה ומקררים כ-30 דקות.",
+          "מרדדים לעלה בעובי כ-4 מ\"מ, קורצים עיגולים, שמים כפית מילוי פרג, תמרים או שוקולד במרכז, סוגרים למשולש ומהדקים היטב את הפינות.",
+          "אופים ב-180° כ-15–18 דקות עד להזהבה קלה."
+        ],
+        note: "בצק מעולה לפורים — הכישרון לאוזני המן ומילוי פרג עובר אצל כולם במשפחה!"
+      },
+      {
+        id: 18,
+        title: "טורט לבן",
+        category: "עוגות",
+        pages: ["IMG_20180929_160525.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "להקצפת חלבונים", items: ["10 ביצים (חלבונים)", "1 כוס סוכר"] },
+          { heading: "יבשים יחד", items: ["3 כוסות קמח", "1 כוס סוכר", "2 שקיות אבקת אפייה", "1 שקית סוכר וניל", "קליפת לימון מגורדת"] },
+          { heading: "תערובת חלמונים", items: ["10 חלמונים", "0.75 כוס שמן", "0.75 כוס מיץ תפוזים"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מקציפים את 10 החלבונים עם כוס סוכר לקצף יציב.",
+          "בקערה מערבבים יחד את החלמונים עם 0.75 כוס שמן ו-0.75 כוס מיץ תפוזים.",
+          "מערבבים בנפרד את היבשים (קמח, כוס סוכר שנייה, אבקת אפייה, וניל וקליפת לימון) ומקפלים לסירוגין עם תערובת החלמונים לתוך הקצף.",
+          "אופים בתבנית סיר פלא או תבנית גדולה ב-175° כ-45–50 דקות."
+        ],
+        note: "עוגת טורט גבוהה וחגיגית מ-10 ביצים — בדיוק כמו שמכינים כשיש לול מטילות בחצר!"
+      },
+      {
+        id: 19,
+        title: "ספרא (עוגת סולת בסירופ עטרה)",
+        category: "עוגות",
+        pages: ["IMG_20180929_160112.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "לעוגה", items: ["2 ביצים", "2 שקיות אבקת אפייה", "2 שקיות סוכר וניל", "2 כוסות סוכר", "2 כוסות מיץ תפוזים", "1.5 כוסות שמן", "1 ק\"ג סולת (או כ-5 כוסות)"] },
+          { heading: "לסירופ דבש", items: ["2 כוסות סוכר", "0.5 כוס מים", "עלי עטרה (גרניום לימוני)", "מיץ מחצי לימון"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מערבבים את כל מרכיבי העוגה ומשטחים בתבנית משומנת.",
+          "אופים ב-180° — באמצע האפייה מוציאים לרגע, חותכים חתכים בצורת מעוינים ומחזירים להשלמת האפייה עד להזהבה עמוקה.",
+          "בינתיים מרתיחים את הסוכר, המים והעטרה לסירופ וסוחטים בסוף חצי לימון. שופכים את הסירופ על העוגה החמה."
+        ]
+      },
+      {
+        id: 20,
+        title: "פחזניות - סופי",
+        category: "בצקים ומאפים",
+        sourcePerson: "סופי",
+        pages: ["IMG_20180929_160939.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 כוס מים", "50 גרם מרגרינה", "0.25 כפית מלח", "1.25 כוסות קמח", "3–4 ביצים"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מרתיחים בסיר על אש נמוכה את המים, המרגרינה והמלח.",
+          "מוסיפים את הקמח בבת אחת תוך בחישה נמרצת על הגז עד שנוצר כדור בצק הנפרד מהדפנות.",
+          "מצננים מעט ומטמיעים 3–4 ביצים אחת-אחת בבחישה חזקה.",
+          "מניחים תלוליות על תבנית (אפשר בכוסיות נייר) ואופים ב-200° עד שתופח ומזהיב היטב (לא לפתוח את התנור באמצע!)."
+        ]
+      },
+      {
+        id: 21,
+        title: "עוגיות במכונה",
+        category: "עוגיות",
+        pages: ["IMG_20180929_155705.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["5 ביצים", "1 ק\"ג קמח", "1 כוס מיץ תפוזים", "2 שקיות אבקת אפייה", "2 שקיות סוכר וניל", "1 חבילת מרגרינה", "1 כוס שמן", "2 כוסות סוכר", "1 כוס קוקוס"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק אחיד, רך ולא דביק.",
+          "מעבירים דרך מטחנת בשר עם צנתר לעוגיות מכונה, חותכים למקלות באורך כ-8 ס\"מ ומסדרים בתבנית.",
+          "אופים ב-180° כ-15–20 דקות עד להזהבה פריכה."
+        ]
+      },
+      {
+        id: 22,
+        title: "עוגיות פריכות ממולאות בקצף וניל (שושנים)",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160318.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "לבצק", items: ["350 גרם קמח תופח", "1 גביע שמנת חמוצה", "3 חלמונים", "1 כף סוכר", "200 גרם מרגרינה רכה"] },
+          { heading: "למלית", items: ["4 חלבונים", "1.5 כוסות סוכר", "1 שקית אינסטנט פודינג וניל"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לשים את הבצק ומקררים שעתיים במקרר. מחלקים ל-4 חלקים.",
+          "למלית: מקציפים את החלבונים עם הסוכר לקצף נוקשה, מוסיפים את הפודינג ומערבבים.",
+          "מרדדים כל חלק לעלה, מורחים עליו מהמלית, מגלגלים לרולדה, חותכים לפרוסות (\"שושנים\"), מסדרים במרווחים על נייר אפייה ואופים ב-175° כ-20 דקות להזהבה קלה."
+        ]
+      },
+      {
+        id: 23,
+        title: "עוגת שכבות שוקולד מרציפן - אתי מסטי",
+        category: "עוגות",
+        sourcePerson: "אתי מסטי",
+        pages: ["IMG_20180929_155731.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "לטורט שוקולד", items: ["5 חלבונים", "0.5 כוס סוכר", "4 כפות קקאו", "2 כפות קמח אוסם (תופח)", "4 חלמונים (משאירים 1 בצד לציפוי)"] },
+          { heading: "לשכבת מרציפן שקדים", items: ["150 גרם שקדים שלמים", "0.25 כוס מים", "1 כף מרגרינה או חמאה", "0.5 כוס סוכר"] },
+          { heading: "לציפוי שוקולד", items: ["150 גרם שוקולד מריר", "1 כף רום", "2 כפות חלב", "1 כף חמאה", "1 חלמון (שנשאר בצד)"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לטורט: מקציפים 5 חלבונים עם 0.5 כוס סוכר ותוך כדי הקצפה מוסיפים בהדרגה קקאו, קמח אוסם ו-4 חלמונים. אופים בחום בינוני (180°).",
+          "לשקדים: מרתיחים את השקדים, מקלפים וטוחנים. מבשלים 0.25 כוס מים עם כף מרגרינה/חמאה ו-0.5 כוס סוכר, מוסיפים שקדים טחונים ומכבים את האש.",
+          "מקררים את העוגה, מרטיבים טיפה ומורחים את שכבת השקדים.",
+          "לציפוי: ממיסים שוקולד מריר עם רום, חלב, חמאה והחלמון הנותר, ושופכים על השקדים כשהעוגה קרה."
+        ]
+      },
+      {
+        id: 24,
+        title: "טורט - אתי",
+        category: "עוגות",
+        sourcePerson: "אתי מסטי",
+        pages: ["IMG_20180929_160333.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["6 ביצים", "2 כוסות קמח אוסם (תופח)", "1.5 כוסות סוכר", "0.5 כוס נוזלים (מיץ תפוזים או חלב)", "0.5 כוס שמן"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מפרידים ביצים ומקציפים חלבונים עם הסוכר לקצף יציב.",
+          "מערבבים חלמונים עם השמן והנוזלים ומקפלים לקצף יחד עם קמח האוסם בהדרגה.",
+          "אופים ב-175° כ-40 דקות עד שקיסם יוצא יבש."
+        ]
+      },
+      {
+        id: 25,
+        title: "בצק קיש",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160333.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1.5 כוסות קמח", "200 גרם מרגרינה", "2 ביצים", "0.5 כפית אבקת אפייה"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מעבדים את הקמח, אבקת האפייה והמרגרינה הקרה לפירורים, מוסיפים את 2 הביצים ומאחדים במהירות לבצק.",
+          "מקררים 30 דקות, מרדדים לתבנית קיש ואופים (אפייה עיוורת קצרה או ישירות עם המילוי ב-180°)."
+        ]
+      },
+      {
+        id: 26,
+        title: "עוגיות מלוחות - זקלין",
+        category: "עוגיות",
+        sourcePerson: "זקלין",
+        pages: ["IMG_20180929_155803.jpg"],
+        dishImage: "food-salty-cookies.jpg",
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "1 חבילת מרגרינה", "1 כוס שמן", "2 שקיות אבקת אפייה", "1.5–2 כוסות מים", "מלח"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק נעים ולא דביק (מוסיפים מים בהדרגה).",
+          "יוצרים טבעות או מקלות מלוחים, מורחים ביצה ושומשום ואופים ב-180° כ-20–25 דקות עד להזהבה פריכה."
+        ]
+      },
+      {
+        id: 27,
+        title: "עוגת תמרים ואגוזים",
+        category: "עוגות",
+        pages: ["IMG_20180929_160052.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["1 קופסת ממרח תמרים (כ-450 גרם)", "1 כוס מים (רותחים/חמימים)", "1 כוס שמן", "1 כוס סוכר", "3 כוסות קמח", "1 שקית אבקת אפייה", "5 ביצים", "100 גרם אגוזים קצוצים", "100 גרם צימוקים", "1 כפית קינמון"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים את ממרח התמרים עם המים החמימים עד שנמס. מוסיפים שמן, סוכר וביצים וטורפים היטב.",
+          "מקפלים פנימה קמח, אבקת אפייה, קינמון, אגוזים וצימוקים.",
+          "יוצקים ל-2 תבניות אינגליש קייק או תבנית עגולה ואופים ב-175° כ-45 דקות."
+        ]
+      },
+      {
+        id: 28,
+        title: "עוגיות גיטה (מלוחות עם כוסברה ושומשום)",
+        category: "עוגיות",
+        sourcePerson: "גיטה",
+        pages: ["IMG_20180929_160405.jpg"],
+        dishImage: "food-salty-cookies.jpg",
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["0.75 כוס שמן", "2 ביצים", "1 כוס מיץ תפוזים", "1 כפית מלח", "0.5 כפית סוכר", "שמרים (כף יבשים או חצי קובייה)", "כוסברה טחונה", "שומשום", "גרידת תפוז", "קמח (כמה שנכנס)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים את כל הנוזלים, הביצים, התבלינים והשמרים ומוסיפים קמח בהדרגה עד לקבלת בצק גמיש.",
+          "מתפיחים קלות 20 דקות, מעצבים טבעות, ואופים ב-180° כ-20–25 דקות עד שמשחימות ופריכות."
+        ]
+      },
+      {
+        id: 29,
+        title: "עוגיות טחינה",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160405.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 חבילת מרגרינה (200 גרם)", "1.5 כוסות סוכר", "200 גרם טחינה גולמית", "0.5 שקית אבקת אפייה", "2.5 כוסות קמח"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים יחד מרגרינה רכה, סוכר, טחינה, אבקת אפייה וקמח לבצק רך וריחני.",
+          "מגלגלים לכדורים קטנים, מניחים במרווחים (אפשר לנעוץ שקד או לפזר שומשום מעל) ואופים ב-175° כ-12–15 דקות עד להזהבה קלה.",
+          "מצננים לגמרי לפני שמרימים מהתבנית."
+        ]
+      },
+      {
+        id: 30,
+        title: "סופגניות טובות",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160120.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "שמרים (50 גרם טריים)", "4 ביצים", "קליפת לימון מגורדת", "1 שקית סוכר וניל", "0.5 חבילת מרגרינה", "2 כפות משקה חריף (קוניאק/רום)", "2 כפות סוכר", "קורט מלח", "מים פושרים (לפי הצורך ללישה)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק רך ומבריק, מתפיחים עד להכפלת הנפח, יוצרים כדורים ומתפיחים שוב כחצי שעה.",
+          "מטגנים בשמן עמוק בחום בינוני עד להזהבה יפה מכל צד."
+        ]
+      },
+      {
+        id: 31,
+        title: "מעמול (בדיו אדום)",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160120.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["0.5 ק\"ג סולת", "0.5 ק\"ג קמח", "2 חבילות מרגרינה (מומסות)", "2 שקיות אבקת אפייה", "1 כוס מים פושרים", "0.5 כוס שמן", "מילוי תמרים ואגוזים (להשלמה)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים סולת, קמח ואבקת אפייה, יוצקים פנימה את המרגרינה המומסת, השמן והמים הפושרים ולשים לבצק רך. מניחים למנוחה של שעה לספיגת הסולת.",
+          "קורצים כדורים, ממלאים בתמרים ואגוזים, צובטים בצובטן מעמול ואופים ב-180° כ-18–20 דקות (נשארים בהירים). מאבקים באבקת סוכר."
+        ],
+        note: "אחד המתכונים היחידים במחברת שנכתב כולו בדיו אדום!"
+      },
+      {
+        id: 32,
+        title: "שטרודל תפוחים",
+        category: "עוגות",
+        pages: ["IMG_20180929_160411.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "לבצק", items: ["4 כוסות קמח", "1.5 כוסות מים", "2 כפות שמן", "2 כפות חומץ", "קצת מלח"] },
+          { heading: "למילוי והרכבה", items: ["תפוחי עץ קלופים וחתוכים (כ-6–8 תפוחים)", "4 כפות שמן (למריחה על העלים)", "1 כוס פירורי לחם", "סוכר וקינמון לפי הטעם"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "לשים את מצרכי הבצק ומחלקים ל-3 חלקים. נותנים מנוחה של 30 דקות.",
+          "מרדדים כל חלק לעלה דקיק, מורחים שמן, מפזרים פירורי לחם, תפוחים קלופים, סוכר וקינמון.",
+          "מגלגלים לרולדות ואופים ב-180° כ-35–40 דקות להזהבה פריכה."
+        ]
+      },
+      {
+        id: 33,
+        title: "עוגיות מלוחות עם קוקוס וקוניאק",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160137.jpg"],
+        dishImage: "food-salty-cookies.jpg",
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "2 חבילות מרגרינה", "0.75 כוס שמן", "0.75 כוס קוקוס", "1 כפית מלח", "2 שקיות אבקת אפייה", "0.25 כוס קוניאק", "קליפת לימון מגורדת", "2 כוסות מים"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים יחד את כל החומרים לבצק נוח וגמיש.",
+          "מעצבים טבעות או מקלות ואופים ב-180° כ-20–25 דקות עד לפריכות זהובה."
+        ],
+        note: "שילוב מיוחד ומפתיע של עוגייה מלוחה עם ניחוח קוקוס וקוניאק."
+      },
+      {
+        id: 34,
+        title: "עוגת ריבה עם קוקוס (גרסה א')",
+        category: "עוגות",
+        pages: ["IMG_20180929_155853.jpg"],
+        isJamCoconut: true,
+        hasMargarine: true,
+        sections: [
+          { heading: "לבסיס", items: ["3 כוסות קמח תופח", "1 חבילת מרגרינה", "1 כוס סוכר", "2 ביצים"] },
+          { heading: "למילוי וקצף", items: ["ריבה אדומה למריחה", "4 חלבונים", "1 כוס סוכר", "1 כוס קוקוס"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לשים את חומרי הבסיס, משטחים בתבנית ואופים ב-180° (אפייה חלקית כ-15 דקות).",
+          "מורחים שכבת ריבה נדיבה.",
+          "מקציפים 4 חלבונים עם 1 כוס סוכר ומקפלים פנימה 1 כוס קוקוס. מורחים מעל הריבה וממשיכים לאפות כ-15–20 דקות עד להזהבת הקצף."
+        ],
+        note: "העוגה האהובה על אמא — מופיעה במחברת בכמה גרסאות!"
+      },
+      {
+        id: 35,
+        title: "עוגת קוקוס וריבה (גרסה ב')",
+        category: "עוגות",
+        pages: ["IMG_20180929_155853.jpg"],
+        isJamCoconut: true,
+        hasMargarine: true,
+        sections: [
+          { heading: "לבצק", items: ["4 חלמונים", "3 כפות סוכר", "0.75 חבילת מרגרינה", "1 חבילה קמח תופח (3 כוסות)", "קצת אבקת אפייה"] },
+          { heading: "למילוי וקצף", items: ["ריבה למריחה", "4 חלבונים", "1 כוס סוכר", "1.5 כוסות קוקוס"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "לשים את מרכיבי הבצק ומהדקים לתבנית משומנת. אופים חצי אפייה ב-180°, מורחים ריבה.",
+          "מקציפים את 4 החלבונים עם כוס סוכר ומקפלים 1.5 כוסות קוקוס. מורחים מעל הריבה ואופים עוד כ-15–20 דקות להזהבה יפה."
+        ],
+        note: "גרסה עשירה יותר בחלמונים ועם יותר קוקוס — נכתבה מיד מתחת לגרסה א' באותו הדף."
+      },
+      {
+        id: 36,
+        title: "עוגיות עם בוטנים קלויים",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160742.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["4 ביצים", "1.5 כוסות סוכר", "2 חבילות מרגרינה", "1 ק\"ג קמח", "2 שקיות אבקת אפייה", "תמצית רום", "1 שקית סוכר וניל", "בוטנים קלויים (קצוצים)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מקציפים או מערבבים קודם את הביצים, הסוכר והמרגרינה לתערובת אחידה.",
+          "מוסיפים את הקמח, אבקת האפייה, הרום, הווניל והבוטנים הקלויים ולשים לבצק.",
+          "מרדדים, קורצים צורות עם כוס ואופים ב-180° כ-15 דקות להזהבה."
+        ]
+      },
+      {
+        id: 37,
+        title: "עוגה לבנה עם פרג וקוקוס",
+        category: "עוגות",
+        pages: ["IMG_20180929_160215.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["8 ביצים", "1 כוס סוכר", "תמצית וניל", "1 שקית אבקת אפייה", "9 כפות קמח", "1 כוס פרג טחון", "1 כוס קוקוס", "0.25 כוס שמן", "קליפת לימון מגורדת"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מפרידים את 8 הביצים ומקציפים חלבונים עם הסוכר לקצף יציב.",
+          "מערבבים חלמונים עם שמן, וניל וקליפת לימון ומקפלים לקצף.",
+          "מוסיפים בהדרגה קמח, אבקת אפייה, פרג וקוקוס בקיפול עדין. אופים ב-175° כ-40–45 דקות."
+        ]
+      },
+      {
+        id: 38,
+        title: "בצק עלים ביתי",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160602.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "0.5 כוס שמן", "0.5 כוס חומץ", "2.5 כוסות מים", "קורט מלח", "מרגרינה/חמאה קרה (לקיפולי עלים)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מערבבים יחד את חצי כוס השמן וחצי כוס החומץ. לשים עם הקמח, המים והמלח לבצק חלק וגמיש.",
+          "מקררים, מרדדים ומבצעים קיפולים עם מרגרינה/חמאה קרה (או מרדדים דק מאוד למאפים פריכים)."
+        ]
+      },
+      {
+        id: 39,
+        title: "קרואסונים - אתי ★",
+        category: "בצקים ומאפים",
+        sourcePerson: "אתי מסטי",
+        pages: ["IMG_20180929_160602.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["3 כפות שמרים", "4–4.5 כוסות קמח", "1.5 כוסות מים פושרים", "0.25 כף אבקת חלב (או אינסטנט פודינג)", "1 כפית מלח", "2 כפות סוכר", "300 גרם חמאה ללא מלח (רכה)", "ביצה + כף מים (למריחה)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מתסיסים שמרים במים הפושרים עם מעט סוכר. לשים עם הקמח, אבקת החלב, המלח והסוכר לבצק רך.",
+          "מרדדים, מורחים שכבות חמאה ומקפלים מספר פעמים בקירור.",
+          "מרדדים, חותכים למשולשים, מגלגלים לקרואסונים, מתפיחים, מורחים ביצה טרופה עם כף מים ואופים ב-190° כ-15–20 דקות עד להשחמה זהובה."
+        ],
+        note: "המתכון מסומן בכוכבית גדולה במחברת! אחד המתכונים הנדירים במחברת שמשתמשים מראש בחמאה ולא במרגרינה."
+      },
+      {
+        id: 40,
+        title: "עוגת סולת - בידה",
+        category: "עוגות",
+        sourcePerson: "בידה השכנה",
+        pages: ["IMG_20180929_160801.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "לעוגה", items: ["2 כוסות סולת", "1 כוס קמח", "2 שקיות אבקת אפייה", "2 כוסות סוכר", "1 כוס שמן", "5 ביצים", "3 כוסות מים", "תמצית שקדים", "0.5 כוס קוקוס"] },
+          { heading: "לסירופ דבש", items: ["2 כוסות סוכר", "2 כוסות מים", "מעט מיץ לימון"] }
+        ],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "מערבבים את כל מרכיבי העוגה לבלילה אחידה, יוצקים לתבנית גדולה משומנת ואופים ב-180° כ-40 דקות עד להשחמה יפה.",
+          "מרתיחים את הסוכר והמים (עם מעט לימון) לסירופ ויוצקים על העוגה החמה."
+        ],
+        note: "מתכון של בידה — שכנה אהובה ונחמדה מאוד של המשפחה."
+      },
+      {
+        id: 41,
+        title: "לשון ברוטב",
+        category: "עיקריות ומרקים",
+        pages: ["IMG_20180929_160815.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "להשריה ובישול", items: ["1 לשון בקר", "מים לכיסוי", "פלפל אנגלי", "עלי דפנה", "מלח"] },
+          { heading: "לרוטב", items: ["אבקת מרק עוף", "אבקת מרק בצל", "נוזלי הבישול המסוננים", "פטרוזיליה קצוצה דק לקישוט"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מפשירים ומכשירים את הלשון, מניחים בקערה עם מים, פלפל אנגלי, עלי דפנה ומלח ומכניסים למקרר ללילה שלם.",
+          "למחרת מבשלים בסיר עם המים עצמם על אש בינונית עד לריכוך מלא. מוציאים מהרוטב (מקלפים את העור), נותנים להתקרר היטב ופורסים לפרוסות.",
+          "מסננים את נוזלי הבישול, מערבבים בהם אבקת מרק עוף ואבקת מרק בצל, מבשלים את הפרוסות ברוטב עד להסמכה ובסוף מפזרים פטרוזיליה קצוצה לקישוט."
+        ],
+        note: "טעם אותנטי של פעם — הרוטב מבוסס על אבקת מרק עוף ואבקת מרק בצל, בדיוק כפי שבישלו אז."
+      },
+      {
+        id: 42,
+        title: "עוגת בצק פריך, ריבה וקוקוס - דינה ברנס",
+        category: "עוגות",
+        sourcePerson: "דינה ברנס",
+        pages: ["IMG_20180929_160009.jpg"],
+        isJamCoconut: true,
+        hasMargarine: true,
+        sections: [
+          { heading: "לבצק", items: ["7 חלמונים", "1 חבילת מרגרינה", "2.5 כוסות קמח", "0.25 כוס סוכר", "1 שקית אבקת אפייה", "טיפת מיץ או מים (רק אם הבצק יבש)"] },
+          { heading: "למילוי וקצף", items: ["ריבה למריחה", "7 חלבונים", "1.25 כוסות סוכר", "2 כוסות קוקוס"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "לשים את חומרי הבצק (אם יבש מוסיפים טיפת מיץ או מים), משטחים בתבנית ואופים חצי אפייה ב-180°.",
+          "מורחים ריבה בנדיבות.",
+          "מקציפים 7 חלבונים עם 1.25 כוסות סוכר, מקפלים 2 כוסות קוקוס, מורחים מעל הריבה ומחזירים לתנור להזהבה יפה."
+        ],
+        note: "הגרסה העשירה והחגיגית של דינה ברנס לעוגה האהובה על אמא — עם 7 ביצים ו-2 כוסות קוקוס!"
+      },
+      {
+        id: 43,
+        title: "עוגת תפוחים - צילה",
+        category: "עוגות",
+        sourcePerson: "צילה השכנה",
+        pages: ["IMG_20180929_160047.jpg"],
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 חבילת מרגרינה", "2 ביצים", "1 שקית אבקת אפייה", "1 שקית סוכר וניל", "2 כוסות סוכר", "1 כוס קמח (או לפי העין לבלילה יציבה)", "תפוחים חתוכים (מושרים במעט סוכר)", "ריבת משמש חמה (לציפוי)"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מכינים את הבלילה מהמרגרינה, הביצים, הסוכר, הווניל, הקמח ואבקת האפייה ויוצקים לתבנית.",
+          "מפזרים מעל את התפוחים החתוכים (שהושרו במעט סוכר) ומכניסים לתנור (180° כ-40 דקות).",
+          "מוציאים מהתנור ושופכים ריבת משמש חמה על העוגה החמה."
+        ],
+        note: "מתכון של צילה — שכנה טובה וחברה של ההורים עד היום."
+      },
+      {
+        id: 44,
+        title: "עוגת תפוזים גבוהה (8 ביצים)",
+        category: "עוגות",
+        pages: ["IMG_20180929_160130.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["8 ביצים (מופרדות)", "1.5 כוסות סוכר", "2 שקיות סוכר וניל", "0.5 כוס מיץ תפוזים", "1 כוס שמן", "קליפת תפוז מגורדת", "2.5 כוסות קמח", "1 שקית אבקת אפייה"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מפרידים ביצים ומקציפים חלבונים עם 1.5 כוסות סוכר ו-2 סוכר וניל עד שהקצף קשה ויציב.",
+          "מערבבים חלמונים עם 0.5 כוס מיץ תפוזים, 1 כוס שמן וקליפת תפוז. מערבבים 2.5 כוסות קמח עם אבקת אפייה.",
+          "מקפלים לתוך הקצף הלבן לאט-לאט את תערובת החלמונים, ואחר כך את הקמח עם האפייה. אופים בחום בינוני (175°–180°) כ-45 דקות."
+        ]
+      },
+      {
+        id: 45,
+        title: "עוגת תפוזים - סבתא רוזה",
+        category: "עוגות",
+        sourcePerson: "סבתא רוזה",
+        pages: ["IMG_20180929_160922.jpg"],
+        personImage: "grandparents-closeup.jpg",
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["6 ביצים (מופרדות)", "1.5 כוסות סוכר", "1 כוס שמן", "1 שקית אבקת אפייה", "1 שקית סוכר וניל", "0.5 כוס מיץ תפוזים", "2.5 כוסות קמח"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מקציפים את החלבונים עם 1.5 כוסות סוכר וסוכר הווניל ביחד.",
+          "מערבבים את החלמונים עם השמן ומיץ התפוזים, מקפלים לאט-לאט לתוך הקצף הלבן ועוטפים בעדינות עם הקמח ואבקת האפייה.",
+          "משמנים תבנית ואופים בתנור שחומם מראש (במחברת כתוב 200° — בתנורים מודרניים מומלץ להנמיך ל-175° אחרי ההכנסה ולאפות כ-40–45 דקות)."
+        ],
+        note: "המתכון של סבתא רוזה ז\"ל — אישה מיוחדת במינה עם סיפור חיים לא פשוט, והטעם שלה ממשיך לחיות במטבח המשפחתי."
+      },
+      {
+        id: 46,
+        title: "טורט חום (טוב מאוד)",
+        category: "עוגות",
+        pages: ["IMG_20180929_160530.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "להקצפה חמה", items: ["8 ביצים שלמות", "1.5 כוסות סוכר"] },
+          { heading: "יבשים", items: ["1.5 כוסות קמח", "1 כוס קורנפלור", "1 שקית אבקת אפייה", "2 כפות קקאו", "1 כפית נס קפה"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "שמים את 8 הביצים והסוכר בסיר על הגז (או מעל אדים) ומערבבים ברצף עד \"חום שפתיים\".",
+          "מעבירים מיד לקערת מיקסר ומקציפים מהר עד לקצף תפוח ובהיר.",
+          "בקערה נפרדת מערבבים קמח, קורנפלור, אבקת אפייה, קקאו ונס קפה, ומוסיפים בהדרגה ובעדינות לקערה.",
+          "אופים ב-190° בין 20–25 דקות."
+        ],
+        note: "שיטת קונדיטורים אמיתית של פעם (\"עד חום שפתיים\") שמעניקה לטורט אווריריות מדהימה!"
+      },
+      {
+        id: 47,
+        title: "לחמניות ביתיות",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160323.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "2.5 כוסות מים (פושרים)", "שמרים (50 גרם טריים או 2 כפות יבשים)", "0.75 כוס שמן", "1 כף סוכר", "1 כפית מלח"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל החומרים לבצק רך וגמיש, מתפיחים כשעה עד להכפלת הנפח.",
+          "מעצבים ללחמניות (עגולות או קשרים), מתפיחים שוב כ-25 דקות, מורחים ביצה ושומשום ואופים ב-190° כ-18–20 דקות להזהבה יפה."
+        ]
+      },
+      {
+        id: 48,
+        title: "שטרודל פרג (מהעיתון)",
+        category: "עוגות",
+        sourcePerson: "מהעיתון",
+        pages: ["IMG_20180929_160323.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "בצק מהמחברת", items: ["10 גרם שמרים טריים", "0.25 כוס מים פושרים", "600 גרם קמח", "300 גרם מרגרינה רכה", "3 כפות סוכר", "מעט מלח", "3 חלמונים", "ריבת משמש (למריחה על הבצק)"] },
+          { heading: "מילוי פרג — תוספת מומלצת (לא מופיעה במקור)", items: ["200 גרם פרג טחון טרי", "0.75 כוס חלב (או מים לפרווה)", "0.5 כוס סוכר", "2 כפות דבש", "30 גרם חמאה", "גרידת לימון", "3 כפות פירורי ביסקוויטים/לחם", "חופן צימוקים (רשות)"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "ממיסים שמרים במים הפושרים ולשים עם שאר חומרי הבצק לבצק רך (מקררים כשעה).",
+          "להכנת מילוי הפרג (תוספת): מרתיחים חלב, סוכר, דבש וחמאה, מוסיפים פרג ומבשלים 3–4 דקות על אש קטנה; מסירים ומוסיפים גרידת לימון ופירורי ביסקוויטים ומצננים.",
+          "מרדדים את הבצק, מורחים שכבה דקה של ריבת משמש ומעליה את מילוי הפרג, מגלגלים ואופים ב-180° כ-30–35 דקות."
+        ],
+        note: "שימו לב: במחברת המקורית מופיע מתכון הבצק וההנחיה למרוח ריבת משמש; מתכון מילוי הפרג נוסף כהמלצה משלימה להשלמת השטרודל."
+      },
+      {
+        id: 49,
+        title: "קובה סלק - שרה",
+        category: "עיקריות ומרקים",
+        sourcePerson: "שרה",
+        pages: ["IMG_20180929_155951.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "מילוי בשר", items: ["בשר טחון (כ-500 גרם)", "2 בצלים קצוצים", "עלי סלרי קצוצים", "פלפל שחור", "כמון", "מלח"] },
+          { heading: "מעטפת", items: ["סולת (כ-3 כוסות)", "מים (כ-1.5 כוסות)", "מעט מלח"] },
+          { heading: "מרק", items: ["רסק עגבניות", "מים", "סלק אדום (חתוך)", "עלי סלרי/סלק ירוק", "1 עגבנייה מגורדת", "מיץ לימון", "פפריקה אדומה", "מלח", "1 כפית קטנה סוכר", "טיפת שמן"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "למילוי: מטגנים את הבשר עם הבצל, ולקראת הסוף מוסיפים עלי סלרי, פלפל שחור, כמון ומלח ומצננים.",
+          "מכינים את בצק הסולת עם מים ומלח וממלאים בכדורי הבשר.",
+          "בסיר מכינים את המרק מכל המרכיבים ומביאים לרתיחה. מבשלים את הקובות במרק הרותח כ-35–40 דקות על אש בינונית-נמוכה עד לריכוך והסמכה."
+        ]
+      },
+      {
+        id: 50,
+        title: "עוגת שמרים - נורית",
+        category: "בצקים ומאפים",
+        sourcePerson: "נורית",
+        pages: ["IMG_20180929_155745.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "בצק", items: ["6 כפות סוכר", "1.5 כוסות מים (פושרים)", "1 ק\"ג קמח", "שמרים (50 גרם טריים)", "4 ביצים", "0.5 כפית תמצית וניל", "קורט מלח", "0.5 חבילת מרגרינה"] },
+          { heading: "מילוי", items: ["מרגרינה מומסת", "צימוקים", "קינמון (וסוכר)"] },
+          { heading: "זיגוג סירופ", items: ["0.5 כוס סוכר", "2 כפות מים", "1 כפית מיץ לימון"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "לשים את כל מרכיבי הבצק לבצק רך ומבריק ומתפיחים כשעה.",
+          "מחלקים, מרדדים, מורחים מרגרינה מומסת ומפזרים קינמון, סוכר וצימוקים. מגלגלים לרולדות/צמות, מתפיחים שוב כ-30 דקות ואופים ב-180° כ-30 דקות.",
+          "מבשלים את חומרי הזיגוג לסירופ ומברישים על העוגות החמות מיד בצאתן מהתנור."
+        ]
+      },
+      {
+        id: 51,
+        title: "עוגת דבש",
+        category: "עוגות",
+        pages: ["IMG_20180929_160309.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "עוגה", items: ["1 כוס דבש", "1 כוס סוכר", "0.5 כוס שמן", "1 כפית ציפורן", "3 ביצים", "2 כפות מלאות נס קפה (ממיסים במעט מים חמים ומשלימים במים קרים ל-0.5 כוס)", "3 כוסות קמח", "1 שקית אבקת אפייה", "1 כפית סודה לשתייה"] },
+          { heading: "ציפוי", items: ["1 כף דבש", "0.25 כוס מים"] }
+        ],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "ממיסים את הנס קפה במעט מים חמים ומשלימים במים קרים לחצי כוס. טורפים ביצים, סוכר, דבש, שמן ותמצית הקפה.",
+          "מוסיפים קמח, אבקת אפייה, סודה לשתייה וציפורן ומערבבים לבלילה חלקה. אופים ב-170° כ-45 דקות.",
+          "מרתיחים על הגז כף דבש עם רבע כוס מים ומברישים/שופכים על העוגה החמה."
+        ]
+      },
+      {
+        id: 52,
+        title: "בלינצ'ס",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160152.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["2 כוסות מים", "2 ביצים", "4 כפות שמן", "0.25 כפית מלח", "1 כוס קמח (להוסיף עד שמתקבלת בלילה חלקה ודלילה)"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מערבבים בקערה את המים, הביצים, השמן והמלח.",
+          "מוסיפים את הקמח בהדרגה וטורפים היטב עד שמתקבלת בלילה חלקה ללא גושים.",
+          "מטגנים עלי בלינצ'ס דקים במחבת משומנת קלות, וממלאים בגבינה מתוקה, שוקולד או מילוי מלוח."
+        ]
+      },
+      {
+        id: 53,
+        title: "עוגיות מטוגנות עם קוקוס (יויו בסירופ)",
+        category: "עוגיות",
+        pages: ["IMG_20180929_160241.jpg"],
+        hasMargarine: false,
+        sections: [
+          { heading: "בצק", items: ["8 ביצים", "1.5 כוסות סוכר", "0.75 כוס מיץ תפוזים", "1 כוס שמן", "1 שקית סוכר וניל", "1 שקית אבקת אפייה", "קמח כמה שנכנס"] },
+          { heading: "סירופ וציפוי", items: ["5 כוסות מים", "2 כוסות סוכר", "קוקוס טחון לציפוי"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "לשים את כל מרכיבי הבצק לבצק רך ונוח לעיצוב טבעות או כדורים. מטגנים בשמן עמוק עד להזהבה יפה ומצננים לגמרי.",
+          "מרתיחים את המים והסוכר לסירופ סמיך. אחרי שהעוגיות התקררו, טובלים אותן בסירופ החם ומגלגלים בקוקוס."
+        ]
+      },
+      {
+        id: 54,
+        title: "עוגת תפוזים קלילה (4 ביצים)",
+        category: "עוגות",
+        pages: ["IMG_20180929_160338.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["4 ביצים (מופרדות)", "0.5 כוס סוכר (לחלמונים, ועוד 0.5 כוס לקצף לפי הצורך)", "0.5 כוס שמן", "1 כוס מיץ תפוזים", "1 שקית אבקת אפייה", "1 שקית סוכר וניל", "1 כף רום", "קליפת לימון מגורדת", "2 כוסות קמח (השלמה)"] }],
+        stepsSource: "מקורי + השלמה",
+        steps: [
+          "מקציפים את 4 החלבונים לקצף יציב. מערבבים את החלמונים עם הסוכר, השמן, מיץ התפוזים, הווניל, הרום וקליפת הלימון המגורדת.",
+          "מקפלים לסירוגין את תערובת החלמונים והקמח עם אבקת האפייה לתוך הקצף. אופים ב-175° כ-35–40 דקות."
+        ]
+      },
+      {
+        id: 55,
+        title: "מוח ברוטב חריף",
+        category: "עיקריות ומרקים",
+        pages: ["IMG_20180929_160756.jpg"],
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["1 מוח בקר (מופשר ומוכשר)", "2 כוסות מים", "מעט כורכום", "1 גמבה (חתוכה לרצועות/חתיכות)", "שיני שום (חתוכות)", "כמה חתיכות פלפל סודניה (חריף)", "פטרוזיליה וכוסברה (קצוצות)", "פפריקה אדומה (מתוקה/חריפה)", "0.5 כוס שמן", "מלח"] }],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מפשירים ומכשירים את המוח, מנקים בעדינות מהנימים, שוטפים וחותכים לחתיכות.",
+          "בסיר שמים 2 כוסות מים, כורכום, גמבה, שום, פלפל סודניה, פטרוזיליה, כוסברה ופפריקה אדומה ומביאים לרתיחה.",
+          "מוסיפים 0.5 כוס שמן וממשיכים לבשל ברתיחה כרבע שעה. מכניסים בעדינות את חתיכות המוח, מנמיכים לאש קטנה ומבשלים כ-20–25 דקות עד שהרוטב מסמיך."
+        ]
+      },
+      {
+        id: 56,
+        title: "עוגת שוקולד עם קרם מבושל",
+        category: "עוגות",
+        pages: ["IMG_20180929_160634.jpg"],
+        hasMargarine: true,
+        sections: [
+          { heading: "עוגה", items: ["1 חבילת מרגרינה מומסת", "1.5 כוסות סוכר", "0.5 כוס קקאו", "2 ביצים", "2 כוסות קמח", "0.5 כוס חלב", "2 כפיות סודה לשתייה", "1 כוס מים רותחים", "1 כף תמצית וניל", "1 כפית גדושה נס קפה"] },
+          { heading: "קרם", items: ["1.5 כפות קקאו", "1.5 כפות קמח", "0.5 כוס סוכר", "0.5 כוס חלב", "50 גרם מרגרינה או חמאה", "1 כפית נס קפה"] }
+        ],
+        stepsSource: "מקורי מהמחברת",
+        steps: [
+          "מערבבים יחד את כל מרכיבי העוגה ובסוף שופכים פנימה את כוס המים הרותחים ומערבבים לבלילה חלקה. אופים ב-180° כ-35–40 דקות.",
+          "לקרם: מבשלים את כל המרכיבים בסיר קטן על אש נמוכה תוך בחישה עד שמסמיך ומבריק, ומורחים על העוגה."
+        ]
+      },
+      {
+        id: 57,
+        title: "בייגלה שומשום",
+        category: "בצקים ומאפים",
+        pages: ["IMG_20180929_160643.jpg"],
+        dishImage: "food-bagels.jpg",
+        hasMargarine: true,
+        sections: [{ heading: "", items: ["1 ק\"ג קמח", "1 חבילת/שקית שמרים (50 גרם טריים או 2 כפות יבשים)", "1 חבילת מרגרינה", "קורט מלח", "0.75 כוס סוכר", "1 שקית סוכר וניל", "2 ביצים", "מים פושרים (כ-2 כוסות ללישה)", "ביצה טרופה ושומשום (לציפוי)"] }],
+        stepsSource: "השלמה מבוססת מצרכים",
+        steps: [
+          "לשים את כל חומרי הבצק עם מים פושרים בהדרגה לבצק רך וגמיש, ומתפיחים כשעה.",
+          "מעצבים לטבעות בייגלה שמנמנות, מתפיחים 25 דקות נוספות, מברישים בביצה טרופה ומפזרים שומשום בנדיבות.",
+          "אופים ב-190° כ-20–25 דקות עד להשחמה עמוקה ומבריקה."
+        ]
+      },
+      {
+        id: 58,
+        title: "מפרום טריפוליטאי (מהסיר של שישי)",
+        category: "עיקריות ומרקים",
+        sourcePerson: "תוספת מיוחדת",
+        pages: [],
+        dishImage: "food-mafrum.jpg",
+        isAddition: true,
+        hasMargarine: false,
+        sections: [
+          { heading: "למילוי ולמעטפת", items: ["6 תפוחי אדמה בינוניים (פרוסים ל\"סנדוויצ'ים\" לא עד הסוף)", "500 גרם בשר בקר טחון", "1 בצל גדול מגורד וסחוט", "חצי צרור פטרוזיליה וכוסברה קצוצות", "2 פרוסות לחם מושרות וסחוטות (או 3 כפות פירורי לחם)", "1 ביצה", "1 כפית בהרט/ראס אל חנות", "1 כפית פפריקה מתוקה", "0.5 כפית קינמון", "מלח ופלפל"] },
+          { heading: "לציפוי ולטיגון", items: ["1 כוס קמח", "3 ביצים טרופות עם כף רסק עגבניות ומעט מלח", "שמן לטיגון"] },
+          { heading: "לרוטב בסיר", items: ["2 בצלים פרוסים", "3 גבעולי סלרי וירק", "3 כפות רסק עגבניות", "1 כף פפריקה מתוקה", "0.5 כפית קינמון", "מלח ופלפל", "מים רותחים", "ביצים קשות מבושלות (אופציונלי כמו בסיר בתמונה!)"] }
+        ],
+        stepsSource: "מתכון תוספת",
+        steps: [
+          "ממליחים קלות את פרוסות תפוחי האדמה ל-15 דקות כדי שיתגמשו ולא יישברו. מערבבים היטב את תערובת הבשר וממלאים כל \"סנדוויץ'\" תפוח אדמה.",
+          "טובלים כל מפרום בקמח ואז בבלילת הביצים ורסק העגבניות, ומטגנים משני הצדדים להזהבה.",
+          "בתחתית סיר רחב מסדרים בצל וסלרי, מניחים מעל בצפיפות את המפרום המטוגן, יוצקים רוטב חם (רסק, תבלינים ומים) עד גובה המפרום, מניחים מעל עלי סלרי (וביצים כמו בתמונה) ומבשלים כשעה על אש קטנה עד שמתרכך והרוטב מסמיך."
+        ],
+        note: "תוספת מיוחדת לאתר בהשראת התמונה האייקונית מהגז בזרעית!"
+      },
+      {
+        id: 59,
+        title: "עיז'ה (חביתת שאריות המפרום)",
+        category: "עיקריות ומרקים",
+        sourcePerson: "תוספת מיוחדת",
+        pages: [],
+        dishImage: "food-mafrum.jpg",
+        isAddition: true,
+        hasMargarine: false,
+        sections: [{ heading: "", items: ["שאריות מתערובת בשר המפרום (כ-1–1.5 כוסות)", "שאריות בלילת הביצים והרסק מהציפוי (או 2–3 ביצים טריות)", "2–3 כפות קמח", "0.5 כפית אבקת אפייה (אופציונלי לאווריריות)", "מלח, פלפל שחור, פפריקה ובהרט לפי הטעם", "שמן לטיגון"] }],
+        stepsSource: "מתכון תוספת",
+        steps: [
+          "בקערה שבה נשארה תערובת הבשר (או בלילת הטבילה של המפרום), מוסיפים ביצים, קמח ותבלינים ומערבבים לבלילה סמיכה ואחידה.",
+          "מחממים שמן במחבת בינונית, יוצקים את כל התערובת ומטגנים על אש בינונית-נמוכה עד שהתחתית משחימה ומתייצבת.",
+          "הופכים בזהירות בעזרת צלחת ומטגנים כ-4–5 דקות נוספות מהצד השני. פורסים למשולשים ואוכלים חם!"
+        ],
+        note: "המאכל המשפחתי שאוכלים תמיד ישר מהמחבת עוד לפני שנכנסת שבת — תוספת מיוחדת בהשראת המחבת שבתמונה!"
+      }
+    ];
+
+    /* ==========================================================================
+       STATE
+       ========================================================================== */
+    const state = {
+      search: "",
+      category: "הכול",
+      source: "ALL",
+      modernMode: false,
+      multiplier: 1,
+      activeRecipeId: null,
+      activePageIdx: 0,
+      pageZoom: 1,
+      albumCat: "הכול",
+      albumFiltered: FAMILY_PHOTOS,
+      lightboxIdx: 0,
+      wakeLock: null,
+      localImages: new Map()
+    };
+
+    const RECIPE_CHIPS = [
+      { id: "הכול", label: `הכול (${RECIPES.length})` },
+      { id: "עוגות", label: "עוגות" },
+      { id: "עוגיות", label: "עוגיות" },
+      { id: "בצקים ומאפים", label: "בצקים ומאפים" },
+      { id: "עיקריות ומרקים", label: "עיקריות ומרקים" },
+      { id: "JAM_COCONUT", label: "⭐ האהובות של אמא: ריבה וקוקוס", isFav: true },
+      { id: "WITH_PHOTO", label: "📸 עם תמונת מנה" }
+    ];
+
+    const ALBUM_CATS = [
+      { id: "הכול", label: `הכול (${FAMILY_PHOTOS.length})` },
+      { id: "אוכל ומאפים", label: "אוכל ומאפים" },
+      { id: "במטבח ובחצר", label: "במטבח ובחצר" },
+      { id: "דורות וזיכרונות", label: "דורות וזיכרונות" },
+      { id: "ליידי וקלייד", label: "ליידי וקלייד" }
+    ];
+
+    /* ==========================================================================
+       UTILITIES
+       ========================================================================== */
+    function resolveImg(filename, folder) {
+      if (state.localImages.has(filename)) return state.localImages.get(filename);
+      return `images/${folder}/${filename}`;
+    }
+
+    function handleImgError(imgEl, label) {
+      const path = imgEl.getAttribute("data-path") || imgEl.getAttribute("src");
+      const wrap = imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="img-placeholder">
+          <span style="font-size:1.8rem;">🖼️</span>
+          <span class="ph-title">${label || "תמונה ממתינה לטעינה"}</span>
+          <span class="ph-path">${path}</span>
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function formatNumber(num) {
+      const rounded = Math.round(num * 100) / 100;
+      const whole = Math.floor(rounded);
+      const frac = Math.round((rounded - whole) * 100) / 100;
+      const map = { 0.25: "¼", 0.5: "½", 0.75: "¾", 0.33: "⅓", 0.67: "⅔" };
+      for (const [k, sym] of Object.entries(map)) {
+        if (Math.abs(frac - parseFloat(k)) < 0.04) return whole > 0 ? `${whole}${sym}` : sym;
+      }
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+    }
+
+    function scaleLine(text, mult) {
+      if (mult === 1) {
+        return text.replace(/(?<!\d)(\d+\.\d+)(?!\d)/g, m => formatNumber(parseFloat(m)));
+      }
+      return text.replace(/(?<!\d)(\d+(?:\.\d+)?)(?!\d|%|°)/g, (match, numStr) => {
+        const val = parseFloat(numStr);
+        if (val >= 1000) return match;
+        return formatNumber(val * mult);
+      });
+    }
+
+    function formatIngredient(raw, mult, modern) {
+      let text = scaleLine(raw, mult);
+      let converted = false;
+
+      if (modern) {
+        if (/מרגרינה/.test(text)) {
+          converted = true;
+          const packMatch = raw.match(/(\d+(?:\.\d+)?)\s*חביל(?:ת|ות)\s*מרגרינה/);
+          const gramMatch = raw.match(/(\d+(?:\.\d+)?)\s*גרם\s*מרגרינה/);
+          if (packMatch) {
+            const packs = parseFloat(packMatch[1]) * mult;
+            const butterG = Math.round(packs * 200);
+            const oilMl = Math.round(packs * 160);
+            text = text.replace(
+              /[\d¼½¾⅓⅔.]+\s*חביל(?:ת|ות)\s*מרגרינה(?:\s*\([^)]*\))?/,
+              `${butterG} גרם חמאה רכה (או ${oilMl} מ"ל שמן)`
+            );
+          } else if (gramMatch) {
+            const g = Math.round(parseFloat(gramMatch[1]) * mult);
+            const oilMl = Math.round(g * 0.8);
+            text = text.replace(
+              /[\d¼½¾⅓⅔.]+\s*גרם\s*מרגרינה/,
+              `${g} גרם חמאה רכה (או ${oilMl} מ"ל שמן)`
+            );
+          } else {
+            text = text.replace(/מרגרינה/g, "חמאה רכה (או שמן)");
+          }
+        }
+        if (/אבקת מרק/.test(text)) {
+          converted = true;
+          text += " (חלופה מודרנית: ציר עוף/ירקות טבעי או מלח ופלפל)";
+        }
+      }
+      return { text, converted };
+    }
+
+    function formatStep(step, modern) {
+      if (!modern) return step;
+      return step
+        .replace(/מרגרינה/g, "חמאה")
+        .replace(/חום בינוני(?!\s*\()/g, "175°–180° (חום בינוני)");
+    }
+
+    /* ==========================================================================
+       RENDER HERO, KITCHEN STRIP, RECIPES & ALBUM
+       ========================================================================== */
+    function renderStaticPhotos() {
+      document.getElementById("heroImgWrap").innerHTML = `
+        <img src="${resolveImg('hero.jpg', 'family')}" data-path="images/family/hero.jpg" alt="אמא מרימה כוס יין בשולחן החג" onerror="handleImgError(this, 'אמא בשולחן החג')" />
+      `;
+      document.getElementById("kitchenStripImgWrap").innerHTML = `
+        <img src="${resolveImg('kitchen-aprons.jpg', 'family')}" data-path="images/family/kitchen-aprons.jpg" alt="אפרת ועמרם במטבח עם הסינרים" onerror="handleImgError(this, 'אפרת ועמרם במטבח')" />
+      `;
+    }
+
+    function initFilters() {
+      const chipsWrap = document.getElementById("categoryChips");
+      chipsWrap.innerHTML = RECIPE_CHIPS.map(c => `
+        <button type="button" class="chip ${c.id === state.category ? 'active' : ''} ${c.isFav ? 'chip-fav' : ''}" data-cat="${c.id}">${c.label}</button>
+      `).join("");
+      chipsWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          updateChipsUI();
+          renderRecipes();
+        });
+      });
+
+      const persons = Array.from(new Set(RECIPES.map(r => r.sourcePerson).filter(Boolean)));
+      const select = document.getElementById("sourceSelect");
+      persons.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        select.appendChild(opt);
+      });
+
+      const albumTabsWrap = document.getElementById("albumTabs");
+      albumTabsWrap.innerHTML = ALBUM_CATS.map(c => `
+        <button type="button" class="chip ${c.id === state.albumCat ? 'active' : ''}" data-acat="${c.id}">${c.label}</button>
+      `).join("");
+      albumTabsWrap.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.albumCat = btn.dataset.acat;
+          albumTabsWrap.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.acat === state.albumCat));
+          renderAlbum();
+        });
+      });
+    }
+
+    function updateChipsUI() {
+      document.querySelectorAll("#categoryChips .chip").forEach(b => b.classList.toggle("active", b.dataset.cat === state.category));
+    }
+
+    function getFilteredRecipes() {
+      const q = state.search.trim().toLowerCase();
+      return RECIPES.filter(r => {
+        if (state.category === "JAM_COCONUT" && !r.isJamCoconut) return false;
+        if (state.category === "WITH_PHOTO" && !r.dishImage) return false;
+        if (!["הכול", "JAM_COCONUT", "WITH_PHOTO"].includes(state.category) && r.category !== state.category) return false;
+        if (state.source !== "ALL" && r.sourcePerson !== state.source) return false;
+        if (q) {
+          const allIng = r.sections.flatMap(s => s.items).join(" ");
+          const hay = [r.title, r.category, r.sourcePerson || "", r.note || "", allIng, ...r.steps].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderRecipes() {
+      const list = getFilteredRecipes();
+      const grid = document.getElementById("recipesGrid");
+      document.getElementById("resultsCount").textContent = `מציג ${list.length} מתוך ${RECIPES.length} מתכונים`;
+      const hasFilters = state.search || state.category !== "הכול" || state.source !== "ALL";
+      document.getElementById("resetFiltersBtn").style.display = hasFilters ? "inline" : "none";
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2.4rem; margin-bottom:8px;">🥣</div>
+            <h3>לא נמצאו מתכונים תואמים</h3>
+            <p style="color:var(--text-muted); margin:8px 0 16px;">נסו מילת חיפוש אחרת או נקו את הסינון.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetFilters()">הצג את כל 59 המתכונים</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const ingCount = r.sections.reduce((acc, s) => acc + s.items.length, 0);
+        const pageLabel = r.pages.length ? r.pages[0] : "מתכון תוספת";
+        const thumbHtml = r.dishImage ? `
+          <div class="card-thumb">
+            <img src="${resolveImg(r.dishImage, 'family')}" data-path="images/family/${r.dishImage}" alt="${r.title}" loading="lazy" onerror="handleImgError(this, '${r.title.replace(/'/g, "\\'")}')" />
+            <span class="card-thumb-badge">📸 צולם במטבח</span>
+          </div>
+        ` : "";
+
+        return `
+          <article class="recipe-card" onclick="openRecipeModal(${r.id})" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecipeModal(${r.id});}">
+            ${thumbHtml}
+            <div class="card-body">
+              <div class="card-top">
+                <span class="recipe-num">#${r.id}</span>
+                <span class="badge badge-cat">${r.category}</span>
+              </div>
+              <h3 class="recipe-title">${r.title}</h3>
+              <div class="card-badges">
+                ${r.sourcePerson ? `<span class="badge badge-person">👤 ${r.sourcePerson}</span>` : ""}
+                ${r.isJamCoconut ? `<span class="badge badge-fav">⭐ אהוב על אמא</span>` : ""}
+                ${r.isAddition ? `<span class="badge badge-add">🍲 תוספת מיוחדת</span>` : ""}
+                ${r.hasMargarine ? `<span class="badge badge-marg">🧈 מרגרינה</span>` : ""}
+              </div>
+              ${r.note ? `<p class="card-note">${r.note}</p>` : ""}
+              <div class="card-footer">
+                <span>${ingCount} מצרכים</span>
+                <span class="page-ref">${pageLabel}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAlbum() {
+      state.albumFiltered = state.albumCat === "הכול"
+        ? FAMILY_PHOTOS
+        : FAMILY_PHOTOS.filter(p => p.cat === state.albumCat);
+
+      const grid = document.getElementById("albumGrid");
+      grid.innerHTML = state.albumFiltered.map((p, idx) => `
+        <figure class="polaroid" onclick="openAlbumLightbox(${idx})">
+          <div class="polaroid-img">
+            <img src="${resolveImg(p.file, 'family')}" data-path="images/family/${p.file}" alt="${p.caption}" loading="lazy" onerror="handleImgError(this, '${p.caption.replace(/'/g, "\\'")}')" />
+          </div>
+          <figcaption class="polaroid-caption">${p.caption}</figcaption>
+          ${p.recipeId ? `
+            <div class="polaroid-link">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); openRecipeModal(${p.recipeId});">למתכון #${p.recipeId} ←</button>
+            </div>
+          ` : ""}
+        </figure>
+      `).join("");
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.category = "הכול";
+      state.source = "ALL";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sourceSelect").value = "ALL";
+      updateChipsUI();
+      renderRecipes();
+    }
+
+    function toggleModernMode() {
+      state.modernMode = !state.modernMode;
+      const wrap = document.getElementById("globalModeToggle");
+      wrap.classList.toggle("active", state.modernMode);
+      wrap.setAttribute("aria-checked", String(state.modernMode));
+      document.getElementById("globalModeLabel").textContent = state.modernMode ? "גרסה מודרנית (חמאה/שמן)" : "נוסח מקורי במחברת";
+      if (state.activeRecipeId !== null) renderModalContent();
+      showToast(state.modernMode ? "הופעלה גרסה מודרנית (המרת מרגרינה לחמאה/שמן)" : "חזרה לנוסח המקורי במחברת");
+    }
+
+    /* ==========================================================================
+       RECIPE MODAL (COOK MODE)
+       ========================================================================== */
+    function openRecipeModal(id) {
+      state.activeRecipeId = id;
+      state.multiplier = 1;
+      state.activePageIdx = 0;
+      document.querySelectorAll(".mult-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.mult) === 1));
+      renderModalContent();
+      document.getElementById("recipeModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeRecipeModal() {
+      document.getElementById("recipeModal").classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeRecipeId = null;
+      releaseWakeLock();
+    }
+
+    function updateIngProgress() {
+      const wrap = document.getElementById("modalIngredientsWrap");
+      const total = wrap.querySelectorAll("input[type='checkbox']").length;
+      const done = wrap.querySelectorAll("input[type='checkbox']:checked").length;
+      document.getElementById("ingProgress").textContent = `${done}/${total} סומנו`;
+    }
+
+    function renderModalContent() {
+      const r = RECIPES.find(x => x.id === state.activeRecipeId);
+      if (!r) return;
+
+      document.getElementById("modalTitle").textContent = `#${r.id} ${r.title}`;
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge badge-cat">${r.category}</span>
+        ${r.sourcePerson ? `<span class="badge badge-person">👤 ${r.sourcePerson}</span>` : ""}
+        ${r.isJamCoconut ? `<span class="badge badge-fav">⭐ אהוב על אמא</span>` : ""}
+        ${r.isAddition ? `<span class="badge badge-add">🍲 תוספת מיוחדת</span>` : ""}
+      `;
+
+      // Mini portrait for Grandma Dafna / Grandma Roza
+      const avatar = document.getElementById("modalPersonAvatar");
+      if (r.personImage) {
+        avatar.style.display = "block";
+        avatar.innerHTML = `<img src="${resolveImg(r.personImage, 'family')}" data-path="images/family/${r.personImage}" alt="${r.sourcePerson || ''}" onerror="this.parentElement.style.display='none'" />`;
+      } else {
+        avatar.style.display = "none";
+      }
+
+      // Dish banner
+      const dishBanner = document.getElementById("modalDishBanner");
+      if (r.dishImage) {
+        dishBanner.style.display = "block";
+        dishBanner.innerHTML = `<img src="${resolveImg(r.dishImage, 'family')}" data-path="images/family/${r.dishImage}" alt="${r.title}" onerror="handleImgError(this, '${r.title.replace(/'/g, "\\'")}')" />`;
+        dishBanner.onclick = () => {
+          const idx = FAMILY_PHOTOS.findIndex(p => p.file === r.dishImage);
+          if (idx >= 0) {
+            state.albumCat = "הכול";
+            state.albumFiltered = FAMILY_PHOTOS;
+            openAlbumLightbox(idx);
+          }
+        };
+      } else {
+        dishBanner.style.display = "none";
+      }
+
+      // Mode button & banner
+      const modeBtn = document.getElementById("modalModeBtn");
+      modeBtn.textContent = state.modernMode ? "🌿 גרסה מודרנית: פעיל" : "🧈 גרסה מודרנית: כבוי";
+      modeBtn.classList.toggle("btn-olive", state.modernMode);
+      modeBtn.classList.toggle("btn-secondary", !state.modernMode);
+      document.getElementById("modalModernBanner").style.display = state.modernMode ? "block" : "none";
+
+      // Original page button
+      const pageBtn = document.getElementById("openOriginalPageBtn");
+      pageBtn.style.display = r.pages && r.pages.length ? "inline-flex" : "none";
+
+      // Ingredients (sectioned)
+      const ingWrap = document.getElementById("modalIngredientsWrap");
+      ingWrap.innerHTML = r.sections.map(sec => `
+        ${sec.heading ? `<h4 class="section-subheading">${sec.heading}</h4>` : ""}
+        <ul class="checklist">
+          ${sec.items.map(item => {
+            const res = formatIngredient(item, state.multiplier, state.modernMode);
+            return `
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" onchange="this.closest('.check-item').classList.toggle('checked', this.checked); updateIngProgress();" />
+                  <span>${res.text}${res.converted ? '<span class="converted-tag">הומר</span>' : ''}</span>
+                </label>
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      `).join("");
+      updateIngProgress();
+
+      // Steps
+      document.getElementById("modalStepsSource").textContent = r.stepsSource;
+      document.getElementById("modalStepsList").innerHTML = r.steps.map((step, i) => `
+        <li>
+          <label class="check-item">
+            <input type="checkbox" onchange="this.closest('.check-item').classList.toggle('checked', this.checked)" />
+            <span><strong>${i + 1}.</strong> ${formatStep(step, state.modernMode)}</span>
+          </label>
+        </li>
+      `).join("");
+
+      // Personal note
+      const noteBox = document.getElementById("modalNoteBox");
+      if (r.note) {
+        noteBox.style.display = "block";
+        noteBox.innerHTML = `✨ <strong>סיפור והערה:</strong> ${r.note}`;
+      } else {
+        noteBox.style.display = "none";
+      }
+    }
+
+    /* ==========================================================================
+       ORIGINAL NOTEBOOK PAGE LIGHTBOX (ZOOM + MULTI-PAGE)
+       ========================================================================== */
+    function openPageLightbox() {
+      const r = RECIPES.find(x => x.id === state.activeRecipeId);
+      if (!r || !r.pages.length) return;
+      state.activePageIdx = 0;
+      state.pageZoom = 1;
+      renderPageLightbox(r);
+      document.getElementById("pageLightbox").classList.add("open");
+    }
+
+    function renderPageLightbox(r) {
+      const file = r.pages[state.activePageIdx] || r.pages[0];
+      document.getElementById("pageLightboxTitle").textContent = `דף מקורי: ${file}`;
+      document.getElementById("zoomResetBtn").textContent = `${Math.round(state.pageZoom * 100)}%`;
+
+      const switcher = document.getElementById("pageSwitcher");
+      if (r.pages.length > 1) {
+        switcher.innerHTML = r.pages.map((f, idx) => `
+          <button type="button" class="btn btn-sm ${idx === state.activePageIdx ? 'btn-primary' : 'btn-secondary'}" onclick="switchPage(${idx})">דף ${idx + 1}</button>
+        `).join("");
+      } else {
+        switcher.innerHTML = "";
+      }
+
+      document.getElementById("pageImgStage").innerHTML = `
+        <img id="pageLightboxImg" src="${resolveImg(file, 'pages')}" data-path="images/pages/${file}" alt="דף מקורי ${file}" style="transform: scale(${state.pageZoom});" onerror="handleImgError(this, 'דף מחברת מקורי')" />
+      `;
+    }
+
+    function switchPage(idx) {
+      state.activePageIdx = idx;
+      state.pageZoom = 1;
+      const r = RECIPES.find(x => x.id === state.activeRecipeId);
+      if (r) renderPageLightbox(r);
+    }
+
+    function setPageZoom(delta, reset = false) {
+      state.pageZoom = reset ? 1 : Math.min(2.6, Math.max(0.6, state.pageZoom + delta));
+      document.getElementById("zoomResetBtn").textContent = `${Math.round(state.pageZoom * 100)}%`;
+      const img = document.getElementById("pageLightboxImg");
+      if (img) img.style.transform = `scale(${state.pageZoom})`;
+    }
+
+    function closePageLightbox() {
+      document.getElementById("pageLightbox").classList.remove("open");
+    }
+
+    /* ==========================================================================
+       FAMILY ALBUM LIGHTBOX
+       ========================================================================== */
+    function openAlbumLightbox(idx) {
+      state.lightboxIdx = idx;
+      renderAlbumLightbox();
+      document.getElementById("albumLightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderAlbumLightbox() {
+      const p = state.albumFiltered[state.lightboxIdx];
+      if (!p) return;
+      document.getElementById("albumLightboxImgWrap").innerHTML = `
+        <img src="${resolveImg(p.file, 'family')}" data-path="images/family/${p.file}" alt="${p.caption}" onerror="handleImgError(this, '${p.caption.replace(/'/g, "\\'")}')" />
+      `;
+      document.getElementById("albumLightboxCaption").textContent = p.caption;
+      document.getElementById("albumLightboxAction").innerHTML = p.recipeId
+        ? `<button type="button" class="btn btn-primary btn-sm" onclick="closeAlbumLightbox(); openRecipeModal(${p.recipeId});">פתח מתכון #${p.recipeId} ←</button>`
+        : "";
+    }
+
+    function stepAlbumLightbox(dir) {
+      const len = state.albumFiltered.length;
+      state.lightboxIdx = (state.lightboxIdx + dir + len) % len;
+      renderAlbumLightbox();
+    }
+
+    function closeAlbumLightbox() {
+      document.getElementById("albumLightbox").classList.remove("open");
+      if (!document.getElementById("recipeModal").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    /* ==========================================================================
+       WAKE LOCK API
+       ========================================================================== */
+    async function toggleWakeLock() {
+      const btn = document.getElementById("wakeLockBtn");
+      if (state.wakeLock) {
+        releaseWakeLock();
+        showToast("מצב שמירת מסך כובה");
+        return;
+      }
+      if (!("wakeLock" in navigator)) {
+        showToast("הדפדפן הזה אינו תומך בשמירת מסך דלוק");
+        return;
+      }
+      try {
+        state.wakeLock = await navigator.wakeLock.request("screen");
+        btn.textContent = "☀️ מסך דלוק: פעיל";
+        btn.classList.add("btn-olive");
+        btn.classList.remove("btn-secondary");
+        showToast("המסך יישאר דלוק בזמן הבישול");
+        state.wakeLock.addEventListener("release", () => {
+          state.wakeLock = null;
+          btn.textContent = "☀️ שמור מסך דלוק";
+          btn.classList.remove("btn-olive");
+          btn.classList.add("btn-secondary");
+        });
+      } catch {
+        showToast("לא ניתן להפעיל שמירת מסך כרגע");
+      }
+    }
+
+    function releaseWakeLock() {
+      if (state.wakeLock) {
+        state.wakeLock.release().catch(() => {});
+        state.wakeLock = null;
+      }
+    }
+
+    /* ==========================================================================
+       LOCAL IMAGE LOADER
+       ========================================================================== */
+    function handleLocalFiles(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach(f => state.localImages.set(f.name, URL.createObjectURL(f)));
+      renderStaticPhotos();
+      renderRecipes();
+      renderAlbum();
+      if (state.activeRecipeId !== null) renderModalContent();
+      showToast(`נטענו ${files.length} תמונות בהצלחה!`);
+    }
+
+    /* ==========================================================================
+       INIT & EVENTS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initFilters();
+      renderStaticPhotos();
+      renderRecipes();
+      renderAlbum();
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderRecipes();
+      });
+      document.getElementById("sourceSelect").addEventListener("change", e => {
+        state.source = e.target.value;
+        renderRecipes();
+      });
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+      const globalToggle = document.getElementById("globalModeToggle");
+      globalToggle.addEventListener("click", toggleModernMode);
+      globalToggle.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleModernMode(); }
+      });
+
+      document.getElementById("storyJamCoconutBtn").addEventListener("click", () => {
+        state.category = "JAM_COCONUT";
+        state.search = "";
+        state.source = "ALL";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sourceSelect").value = "ALL";
+        updateChipsUI();
+        renderRecipes();
+        document.getElementById("recipes").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("modalModeBtn").addEventListener("click", toggleModernMode);
+      document.getElementById("wakeLockBtn").addEventListener("click", toggleWakeLock);
+      document.getElementById("openOriginalPageBtn").addEventListener("click", openPageLightbox);
+
+      document.querySelectorAll(".mult-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.multiplier = parseFloat(btn.dataset.mult);
+          document.querySelectorAll(".mult-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderModalContent();
+        });
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeRecipeModal);
+      document.getElementById("recipeModal").addEventListener("click", e => { if (e.target.id === "recipeModal") closeRecipeModal(); });
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => setPageZoom(0.25));
+      document.getElementById("zoomOutBtn").addEventListener("click", () => setPageZoom(-0.25));
+      document.getElementById("zoomResetBtn").addEventListener("click", () => setPageZoom(0, true));
+      document.getElementById("closePageLightboxBtn").addEventListener("click", closePageLightbox);
+      document.getElementById("pageLightbox").addEventListener("click", e => { if (e.target.id === "pageLightbox") closePageLightbox(); });
+
+      document.getElementById("lbPrevBtn").addEventListener("click", () => stepAlbumLightbox(-1));
+      document.getElementById("lbNextBtn").addEventListener("click", () => stepAlbumLightbox(1));
+      document.getElementById("closeAlbumLightboxBtn").addEventListener("click", closeAlbumLightbox);
+      document.getElementById("albumLightbox").addEventListener("click", e => { if (e.target.id === "albumLightbox") closeAlbumLightbox(); });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("pageLightbox").classList.contains("open")) return closePageLightbox();
+          if (document.getElementById("albumLightbox").classList.contains("open")) return closeAlbumLightbox();
+          if (document.getElementById("recipeModal").classList.contains("open")) return closeRecipeModal();
+        }
+        if (document.getElementById("albumLightbox").classList.contains("open")) {
+          if (e.key === "ArrowLeft") stepAlbumLightbox(1);
+          if (e.key === "ArrowRight") stepAlbumLightbox(-1);
+        }
+      });
+
+      document.getElementById("loadLocalBtn").addEventListener("click", () => document.getElementById("localImageInput").click());
+      document.getElementById("localImageInput").addEventListener("change", e => {
+        handleLocalFiles(e.target.files);
+        e.target.value = "";
+      });
+    });
+  </script>
+</body>
+</html>
